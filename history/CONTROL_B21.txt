@@ -1,0 +1,11 @@
+L 3 acción de referencia, centro y calibre correctos
+L 4 acción de referencia, centro y calibre correctos
+L 6 acción de referencia, centro y calibre correctos
+L 3 coeficiente de la derivada torcida -81/131072
+L 4 coeficiente de la derivada torcida -1/8388608
+L 5 coeficiente de la derivada torcida -625/562949953421312
+100 controles de frontera y réplica correctos
+orden 0 coste/n a 100000 escalas, q=10 0.0
+orden 3 coste/n a 100000 escalas, q=10 0.0
+orden 4 coste/n a 100000 escalas, q=10 0.691643
+orden 6 coste/n a 100000 escalas, q=10 3.463298

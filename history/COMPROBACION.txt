@@ -1,0 +1,43 @@
+20 de diciembre de 2026, México. Ejecución local de seis programas con aserciones activas.
+Se ejecuta cada archivo con Python sin la opción -O. Los seis terminaron con código de salida cero.
+No se ejecutó Lean. Las pruebas verifican cálculos auxiliares y ejemplos.
+
+3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] NumPy 2.3.5
+verificar_toros.py
+c=2 K<1.187500, C=3.60, D admisible=0.050
+  subida admisible=0.013, cota Dobrushin=2.4028455e-09
+c=3 K<1.062500, C=3.22, D admisible=0.110
+  subida admisible=0.029, cota Dobrushin=1.2164405e-08
+Constante del cruce: 0.040352969 > 0.039
+Todas las comparaciones anteriores son racionales. No prueban la hipotesis a beta grande.
+contraejemplo_anillos.py
+s0=128, d=1024, A=1.1: N=2390, beta=2.526337354, D=0.0593917195, dD/dbeta=3.629550
+s0=256, d=2048, A=1.1: N=8655, beta=3.110265108, D=0.0593976286, dD/dbeta=4.088424
+s0=512, d=4096, A=1.1: N=31661, beta=3.705185027, D=0.0593992660, dD/dbeta=4.550751
+pruebas_termicas.py
+2400 espectros: radio, tiempo y alargamiento transversal verificados.
+400 matrices complejas: orientacion, Jensen, dispersion y cota termica verificadas.
+Ejemplos superados: transiciones entre excitados, vacio doble y acumulacion en cero.
+Pruebas numericas reproducibles. No constituyen una demostracion universal.
+controles.py
+Dos diagonales positivas, determinante negativo. Forma exacta = -62116865186103/2882303761517117440000000000
+El resto permitido puede invertir el signo del paso cúbico.
+D.49 falla. Masa final 0.51082562, mínimo alegado 0.59314718
+Cruce de los dos exponentes a t = 27.91012234
+Controles algebraicos y numéricos superados. Sin simulación de Yang–Mills.
+verificar_fronteras.py
+Wilson 4D: 18 vecinos por enlace. arcosh(22/13)=1.1176161896 > 1.1176.
+Z2 2D auxiliar: 9 identidades de frontera por suma de enlaces temporales.
+500 espectros de diferencias: cocientes no decrecientes.
+Anillos: d=16, E=2.00261029, log(1+V)=1.2812, D3(d)=41737
+Anillos: d=64, E=2.00016278, log(1+V)=83.351, D3(d)=2.6772e+06
+Anillos: d=256, E=2.00001017, log(1+V)=5339.9, D3(d)=1.7137e+08
+Anillos: d=1024, E=2.00000064, log(1+V)=3.4178e+05, D3(d)=1.0968e+10
+Anillos: d=4096, E=2.00000004, log(1+V)=2.1874e+07, D3(d)=7.0192e+11
+Pruebas superadas. No se comprueba la hipotesis de acoplamiento debil.
+verificar_influencia.py
+p1=0.074681882, p3=0.148680483, 18 p3=2.676248692
+Entorno plano SU(2), beta=10, TV media=0.1454681, error estandar=0.0005941
+Entorno plano SU(2), beta=100, TV media=0.1489245, error estandar=0.0006032
+Entorno plano SU(2), beta=1000, TV media=0.1478843, error estandar=0.0006025
+Simulacion local de control. Exterior fijo, sin muestreo del toro completo.

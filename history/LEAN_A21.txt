@@ -1,0 +1,22 @@
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Malla.lean 4fdf24844b61fca38873606d1133344d19a4304d35b0325e492e70b2b68bdb35
+'Malla.prefijos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Malla.diagonal' depends on axioms: [propext, Quot.sound]
+'Malla.ventanas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Malla.telescopio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Malla.defecto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Malla.testigo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Malla.fila' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Malla.cono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Malla.colapso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Malla.escala' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Caminata.green' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Caminata.armonica' depends on axioms: [Quot.sound]
+'Caminata.error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Angulo.tangentes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Angulo.propagacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Angulo.sinBorde' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilson.noConstante' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wilson.cuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Haar.enlace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compilación limpia de Malla y dependencias comprobadas.

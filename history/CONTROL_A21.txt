@@ -1,0 +1,14 @@
+80 mezclas, dos identidades de ventanas, error máximo 4.218847493575595e-15
+240 pruebas de cuerdas y telescopio diádico correctas
+q 7 promedio final/c aprox. 4.4444 límite tardío/c tras retirar a 9
+q 10 promedio final/c aprox. 5.9258 límite tardío/c tras retirar a 12
+q 14 promedio final/c aprox. 7.9011 límite tardío/c tras retirar a 16
+a 0.01 cola a R=2 dividida por b 0.9241198
+a 0.0001 cola a R=2 dividida por b 0.9991643
+a 1e-06 cola a R=2 dividida por b 0.9999916
+a 1e-08 cola a R=2 dividida por b 0.9999999
+Integral radial 0.13333333333333333
+Paso 1/2 multiplicador 0.10429057 continuo 0.08216201
+Paso 1/4 multiplicador 0.0964465 continuo 0.08216201
+Paso 1/6 multiplicador 0.08969093 continuo 0.08216201
+Cancelación armónica discreta y masa de ocupación correctas

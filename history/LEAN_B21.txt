@@ -1,0 +1,20 @@
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Colectiva.lean 0bdd925182c4c6e1257794bc577f30c6d7be890a3ff7844996419d0bfd0f277e
+'Colectiva.cuadrado' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colectiva.suficiente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colectiva.optimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colectiva.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colectiva.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colectiva.desplaza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colectiva.preserva' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colectiva.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Colectiva.plano' depends on axioms: [propext, Quot.sound]
+'Colectiva.superficie' depends on axioms: [propext, Quot.sound]
+'Holonomia.cruz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holonomia.cordal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holonomia.tangente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holonomia.centro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holonomia.poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holonomia.neutro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holonomia.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compilación limpia de Colectiva y dependencias comprobadas.

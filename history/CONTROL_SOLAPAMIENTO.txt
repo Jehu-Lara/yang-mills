@@ -1,0 +1,26 @@
+20 de diciembre de 2026, México. Python 3.12.14 y NumPy 2.3.5, OPENBLAS_NUM_THREADS=1.
+Ejecución de prueba_solapamiento.py en la carpeta del expediente.
+B 0.000001 r 2.5e-07 u 4.16666667e-14 b(B) 3.90625e-15 16b/r² 1
+B 0.001 r 0.00024999999 u 4.16666641e-08 b(B) 3.90624943e-09 16b/r² 0.9999999375
+B 0.01 r 0.00249998958 u 4.16664063e-06 b(B) 3.90619303e-07 16b/r² 0.9999937501
+B 0.1 r 0.0249895898 u 0.000416406423 b(B) 3.9005627e-05 16b/r² 0.99937617
+B 1 r 0.240193724 u 0.0392251045 b(B) 0.00341695857 16b/r² 0.9476247295
+B 4 r 0.658047267 u 0.341952733 b(B) 0.0226273011 16b/r² 0.8360621443
+B 10 r 0.854185308 u 0.658325877 b(B) 0.0573734911 16b/r² 1.258134481
+B 50 r 0.970153082 u 0.922387753 b(B) 0.294791074 16b/r² 5.011338948
+B 200 r 0.992509422 u 0.980149812 b(B) 1.18753598 16b/r² 19.2884568
+B 500 r 0.997001503 u 0.992023988 b(B) 2.97322859 16b/r² 47.85823266
+200 símbolos desde incidencias, grados y término de dispersión isotrópico verificados
+Cubo SU(2), índices libres 8 integral 1/16, peso con las cuatro caras restantes 1/256
+Peso de A 0 curvatura cuadrática 0.9999999
+Peso de A 0.1 curvatura cuadrática 1.033333
+Peso de A 0.5 curvatura cuadrática 1.166667
+Peso de A 0.9 curvatura cuadrática 1.3
+Peso de A 1 curvatura cuadrática 1.333333
+105 integraciones discretas de la banda principal, sin restos de órdenes altos
+p = 3.5 cociente relativo a P+ en n=60 2.313303465578639e+156
+p = 5 cociente relativo a P+ en n=60 5.2854016044178033e+129
+p = 15 cociente relativo a P+ en n=60 1.3043091785249915e-48
+Los controles numéricos no verifican convergencia analítica ni el ajuste físico.
+40 sumas triangulares de señales positivas, incluida vuelta térmica
+150 pruebas de truncación local ponderada con medida radial SU(2)

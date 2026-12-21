@@ -1,0 +1,17 @@
+par térmico 10 l²R 16.5979
+par térmico 100 l²R 1659.7883
+par térmico 1000 l²R 165978.8316
+dos umbrales 2 probabilidad del par 1.0 varianza 36.0
+dos umbrales 3 probabilidad del par 1.0 varianza 144.0
+dos umbrales 4 probabilidad del par 1.0 varianza 576.0
+dos umbrales 5 probabilidad del par 1.0 varianza 2304.0
+dos umbrales 6 probabilidad del par 1.0 varianza 9216.0
+dos umbrales 7 probabilidad del par 1.0 varianza 36864.0
+122 leyes condicionales, varianzas mínima y máxima 3.50002274999485 7.999999999999983
+Las comprobaciones numéricas no establecen la cota de masa en Wilson.
+1000 medidas positivas con B2 y B4
+borde más gamma 0.5 t²B2 2.0004 t²B4 0.5
+borde más gamma 1.0 t²B2 4.0008 t²B4 1.0
+borde más gamma 2.0 t²B2 8.0016 t²B4 2.0
+borde más gamma 3.5 t²B2 14.0028 t²B4 3.5
+borde más gamma 5.0 t²B2 20.00399 t²B4 5.00001

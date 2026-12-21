@@ -1,0 +1,87 @@
+Lean (version 4.27.0, x86_64-w64-windows-gnu, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+Check.lean c9d55767bcae12d353f6ca5c52dba3dd071a5358817407b94678999adb0d6b26
+'Ciclos.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.finiteCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.potencia' does not depend on any axioms
+'Ciclos.envolvente' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.varianza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.margen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.anchor34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.heatRatioToCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.graphA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.graphC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.signAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.besselAt' does not depend on any axioms
+'Ciclos.besselTail' does not depend on any axioms
+'Ciclos.riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.heatWilson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.twoLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.pairGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.kineticCS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.unitSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.fourthMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.momentsLC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.averagedMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.curvatureFromMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.slopeGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.wrongMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.tangentFraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ciclos.meanBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Revision.lean b607027178ac8eb166046e617e5d2ea1d5d5becc9842736c0ba21732b4508792
+structure Ciclos.Expo (K : Type) [CommRing K] [LE K] : Type
+number of parameters: 3
+fields:
+  Ciclos.Expo.f : K → K
+  Ciclos.Expo.zero : self.f 0 = 1
+  Ciclos.Expo.pos : ∀ (x : K), 0 ≤ self.f x
+  Ciclos.Expo.add : ∀ (x y : K), self.f (x + y) = self.f x * self.f y
+  Ciclos.Expo.tan : ∀ (x : K), 1 + x ≤ self.f x
+constructor:
+  Ciclos.Expo.mk {K : Type} [CommRing K] [LE K] (f : K → K) (zero : f 0 = 1) (pos : ∀ (x : K), 0 ≤ f x)
+    (add : ∀ (x y : K), f (x + y) = f x * f y) (tan : ∀ (x : K), 1 + x ≤ f x) : Expo K
+def Ciclos.laplace : {K : Type} → [inst : CommRing K] → [inst_1 : LE K] → Expo K → K → List (K × K) → K :=
+fun {K} [CommRing K] [LE K] e s x =>
+  List.brecOn x fun x f =>
+    (match (motive := (x : List (K × K)) → List.below x → K) x with
+      | [] => fun x => 0
+      | (t, w) :: xs => fun x => w * e.f (-(s * t)) + x.1)
+      f
+def Revision.target : {K : Type} →
+  [inst : CommRing K] → [inst_1 : LE K] → Expo K → K → K → K → K → List (K × K) → Prop :=
+fun {K} [CommRing K] [LE K] e l q c d xs =>
+  100000 ≤ l →
+    4 * q = 1 →
+      5 * l * c = 12 →
+        0 ≤ c →
+          2560 * d = 3 →
+            (∀ (a : K × K), a ∈ xs → 0 ≤ a.fst ∧ 0 ≤ a.snd) →
+              2 * laplace e (q * l - 1) xs ≤ 99 * laplace e l xs →
+                l ^ 2 * (laplace e (l - 1) xs * laplace e (l + 1) xs - laplace e l xs ^ 2) ≤ 10 * laplace e l xs ^ 2
+'Revision.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Ciclos.Moments (K : Type) [CommRing K] [LE K] : Type
+number of parameters: 3
+fields:
+  Ciclos.Moments.m1 : K
+  Ciclos.Moments.m2 : K
+  Ciclos.Moments.m4 : K
+  Ciclos.Moments.m6 : K
+  Ciclos.Moments.m8 : K
+  Ciclos.Moments.pos : ∀ (a b c d e : K),
+      (∀ (x : K), 0 ≤ x → 0 ≤ a * x + b * x ^ 2 + c * x ^ 4 + d * x ^ 6 + e * x ^ 8) →
+        0 ≤ a * self.m1 + b * self.m2 + c * self.m4 + d * self.m6 + e * self.m8
+constructor:
+  Ciclos.Moments.mk {K : Type} [CommRing K] [LE K] (m1 m2 m4 m6 m8 : K)
+    (pos :
+      ∀ (a b c d e : K),
+        (∀ (x : K), 0 ≤ x → 0 ≤ a * x + b * x ^ 2 + c * x ^ 4 + d * x ^ 6 + e * x ^ 8) →
+          0 ≤ a * m1 + b * m2 + c * m4 + d * m6 + e * m8) :
+    Moments K
+'Revision.physicalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compilación limpia y tipo de Revision.accepted comprobados.

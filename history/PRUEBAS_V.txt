@@ -1,0 +1,16 @@
+alfa -3 V 5.996163513 localmente finita False
+alfa -1 V 8.31160425 localmente finita False
+alfa 0 V 9.367588414 localmente finita True
+alfa 1 V 10.401900467 localmente finita True
+alfa 3 V 12.440101396 localmente finita True
+alfa 10 V 19.481037316 localmente finita True
+3500 medidas con polo, maximos observados de D y V 1.7239601871101526 2.1848834389710117
+paso 0.5 brecha fisica de ejemplo 0.5 transferencia 0.7788007830714049
+paso 0.03125 brecha fisica de ejemplo 0.03125 transferencia 0.9990239141819757
+paso 0.0009765625 brecha fisica de ejemplo 0.0009765625 transferencia 0.9999990463261383
+paso 9.5367431640625e-07 brecha fisica de ejemplo 9.5367431640625e-07 transferencia 0.9999999999990905
+mezcla adaptada, t 16 V 2.5600000000000005
+mezcla adaptada, t 32 V 10.240000000000002
+mezcla adaptada, t 64 V 40.96000000000001
+mezcla adaptada, t 128 V 163.84000000000003
+OK. Verificacion auxiliar de identidades. Sin datos de Wilson simulados.

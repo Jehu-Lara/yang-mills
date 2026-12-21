@@ -1,0 +1,6 @@
+31/27 log 0.138150338481
+17/13 log 0.268263986595
+21/16 log 0.271933715484
+196/121 log 0.482324113634
+3000 leyes finitas con peso de borde 13/40, aritmetica racional
+2000 grupos de seis grapas SU(2), error maximo 7.105427357601002e-15

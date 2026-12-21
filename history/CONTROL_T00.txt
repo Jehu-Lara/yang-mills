@@ -1,0 +1,50 @@
+20 de diciembre de 2026, México. Ejecución local desde esta carpeta con OPENBLAS_NUM_THREADS=1.
+Pruebas auxiliares, sin certificación de los pasos de análisis ni de la medida límite.
+3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)] NumPy 2.3.5
+control_t00.py
+Mezclas espectrales, orden 128 controles 65
+Mezclas espectrales, orden 256 controles 65
+100 verificaciones del cambio entre momentos opuestos e iguales.
+k = 6 t = 10 un paso 0.494557563 doble 0.0054657605
+k = 6 t = 100 un paso 0.924197164 doble 0.0040626702
+k = 6 t = 1000 un paso 0.992043789 doble 0.0039218769
+k = 6 t = 1000000 un paso 0.999992 doble 0.0039062656
+k = 8 t = 10 un paso 0.41381879 doble 0.001471314
+k = 8 t = 100 un paso 0.906158993 doble 0.0010255608
+k = 8 t = 1000 un paso 0.990064643 doble 0.0009814471
+k = 8 t = 1000000 un paso 0.99999 doble 0.0009765674
+Signos de las seis orientaciones, factor de Wick y álgebra de tres momentos correctos.
+control_paredes.py
+Anillo de 12 sitios: I = 80/4097 I' = 80/4097 L = 6192/520319 R = 6192/520319
+Proyecciones condicionales del anillo verificadas con fracciones.
+500 plaquetas SU(2) con transportes no conmutativos. Traza y Hessiano verificados.
+500 formas de esquinas y vértices. Holonomía conservada.
+capas adicionales 1 coste 13.928571428571
+capas adicionales 2 coste 13.928205128205
+capas adicionales 8 coste 13.928203230276
+capas adicionales 20 coste 13.928203230276
+Controles superados. No se ha acotado el término de recuperación de Wilson en la trayectoria física.
+control_curl.py
+Gram exacto en el anillo, pares de posiciones: 196
+Tres polarizaciones nulas, conservación, rotacional y ecuación C correctos
+p = 5 exponente del cociente de P = -7
+p = 12 exponente del cociente de P = 0
+p = 14 exponente del cociente de P = 2
+192 pasos extremos en P+ y 100 pesos en S+ comprobados
+ensayo_discos.py
+43 leyes exactas B/A en lambda=1, signos y pares reflejados.
+a/M=0.190, N=2, B/A=0.199999680, cuatro puntos admisibles
+a/M=0.400, N=9, B/A=0.421052583, cuatro puntos admisibles
+a/M=0.490, N=80, B/A=0.490683225, cuatro puntos admisibles
+a/M=0.499, N=800, B/A=0.499063085, cuatro puntos admisibles
+Controles de la geometría y normalización, sin verificar la continuación analítica.
+ensayo_bloques.py
+SU(2), al dividir por dos la amplitud, razones de error en traza, variable y Bianchi: [4.01310342 2.0005737  3.99430395]
+300 frecuencias, d²=0, descomposición y orientación 12 verificadas.
+Conteo de aristas internas en cuatro cubos diádicos.
+12 desigualdades rectangulares exactas en Z2 auxiliar.
+Maxwell reescalado, razones Y(j+1)/Y(j) para j=2,4,...,512:
+[2.62738662e-04 1.08438920e-02 8.89472052e-02 2.79738252e-01
+ 5.17311022e-01 7.14481317e-01 8.43727540e-01 9.18106235e-01
+ 9.58060933e-01]
+Controles auxiliares superados. No acreditan una tasa física común.
