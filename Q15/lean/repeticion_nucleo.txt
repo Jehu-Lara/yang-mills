@@ -1,0 +1,8 @@
+Q15.Prefijos: 34 declaraciones repetidas en el nucleo; no seguras 0
+Q15.Senal: 30 declaraciones repetidas en el nucleo; no seguras 0
+Q15.Barrera: 5 declaraciones repetidas en el nucleo; no seguras 0
+Q15.Reparada: 13 declaraciones repetidas en el nucleo; no seguras 0
+Q15.Umbral: 42 declaraciones repetidas en el nucleo; no seguras 0
+Q15.Exacta: 13 declaraciones repetidas en el nucleo; no seguras 0
+Q15.Fluctuacion: 26 declaraciones repetidas en el nucleo; no seguras 0
+Q15.Controles: 8 declaraciones repetidas en el nucleo; no seguras 0

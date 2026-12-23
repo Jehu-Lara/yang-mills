@@ -1,0 +1,333 @@
+Q15alt/Alteradas.lean:513:46: error: Application type mismatch: The argument
+  key
+has type
+  ∀ j ∈ Finset.Icc 1 n,
+    rexp (-K) * (rexp (-a) * ((1 + a) * (1 / (↑j + 2)) - D q r m j / (↑j + 2))) ≤ rexp (-l j) * rexp (q * ↑j * log 2)
+but is expected to have type
+  ∀ i ∈ Finset.Icc 1 n, ?m.1008 i ≤ rexp (-l i) * rexp ((q - 1) * ↑i * log 2)
+in the application
+  Finset.sum_le_sum key
+Q15alt/Alteradas.lean:555:79: error: linarith failed to find a contradiction
+case h
+l r : ℕ → ℝ
+h : ∀ (j : ℕ), r j = 2 * l j - l (j + 1)
+q C : ℝ
+hq : 0 ≤ q
+h15 : Quince q r C
+resto : ∀ (n : ℕ), ∃ m, ∀ j ∈ Finset.Icc 1 n, (1 / 2) ^ m * l (j + m) ≤ ↑j
+B : ℝ
+hC : 0 ≤ C
+K : ℝ := q * log 2 + 1 + 1
+hK : K = q * log 2 + 1 + 1
+a : ℝ := 12 * C + 1
+ha : a = 12 * C + 1
+a0 : 0 < a
+n : ℕ
+hn1 : 1 ≤ n
+hn : rexp K * rexp a * (|B| + 1) + 2 * (1 + a) * log 3 ≤ log (↑n + 2)
+m : ℕ
+hm : ∀ j ∈ Finset.Icc 1 n, (1 / 2) ^ m * l (j + m) ≤ ↑j
+hD : ∑ j ∈ Finset.Icc 1 n, D q r m j / (↑j + 2) ≤ 6 * C * log (↑n + 2)
+L0 : 0 ≤ log (↑n + 2)
+j : ℕ
+hj : j ∈ Finset.Icc 1 n
+lj : 0 ≤ log (↑j + 1)
+h1 : l j ≤ q * ↑j * log 2 + log (↑j + 1) + (q * log 2 + 1) + D q r m j + (1 / 2) ^ m * l (j + m)
+h2 : (1 / 2) ^ m * l (j + m) ≤ ↑j
+a✝ : q * ↑j * log 2 + log (↑j + 1) + (q * log 2 + 1 + 1) + D q r m j < l j
+⊢ False
+failed
+Q15alt/Alteradas.lean:594:31: error: Application type mismatch: The argument
+  h14
+has type
+  Catorce (q - 1) ν
+but is expected to have type
+  Catorce q ν
+in the application
+  @Senal.sumas ν h q hq h14
+Q15alt/Alteradas.lean:622:46: error: Application type mismatch: The argument
+  h14
+has type
+  Catorce (q - 1) ν₀
+but is expected to have type
+  Catorce q ν₀
+in the application
+  @quince_da_brecha ν₀ h q hq h14
+Q15alt/Alteradas.lean:649:13: error: Application type mismatch: The argument
+  hM
+has type
+  0 < M
+but is expected to have type
+  1 < M
+in the application
+  h0 M hM
+Q15alt/Alteradas.lean:697:78: error: Application type mismatch: The argument
+  hq
+has type
+  a - 1 ≤ q
+but is expected to have type
+  a ≤ q
+in the application
+  mul_le_mul_of_nonneg_right hq
+Q15alt/Alteradas.lean:758:18: error: linarith failed to find a contradiction
+case h
+ν : Measure ℝ
+h : Senal ν
+M c a q : ℝ
+hM : ν (Iio (M - 1)) = 0
+hc : 0 < c
+hu : Umbral ν M c a
+hq : a ≤ q
+S T : ℝ
+hS : 0 < S
+hT : 0 < T
+l2 : 0 < log 2
+A : ℝ := S + T
+hA : A = S + T
+A0 : 0 < A
+B : ℝ := 1 + A
+hB : B = 1 + A
+B1 : 1 ≤ B
+low : ∀ (j : ℕ), log c - (S + T * 2 ^ j) * M - 1 - a * (log B + ↑j * log 2) ≤ log (Q ν (S + T * 2 ^ j))
+K : ℝ := |log (Q ν S) + M * S - log c + 1 + a * log B|
+hK : K = |log (Q ν S) + M * S - log c + 1 + a * log B|
+n : ℕ
+hn : 1 ≤ n
+j : ℕ
+a✝¹ : j ∈ Finset.Icc 1 n
+h1 : log c - (S + T * 2 ^ j) * M - 1 - a * (log B + ↑j * log 2) ≤ log (Q ν (S + T * 2 ^ j))
+Qs : 0 < Q ν S
+Qt : 0 < Q ν (S + T * 2 ^ j)
+h2 : Q ν (S + 2 * (T * 2 ^ j)) ≤ rexp (-((M - 1) * (T * 2 ^ j))) * Q ν (S + T * 2 ^ j)
+es : S + T * 2 ^ j + T * 2 ^ j = S + 2 * (T * 2 ^ j)
+h3 : log (Q ν (S + 2 * (T * 2 ^ j))) ≤ -((M - 1) * (T * 2 ^ j)) + log (Q ν (S + T * 2 ^ j))
+e : coste (Q ν) S T j = 2 * (log (Q ν S) - log (Q ν (S + T * 2 ^ j))) - (log (Q ν S) - log (Q ν (S + 2 * (T * 2 ^ j))))
+e' : S + T * 2 ^ (j + 1) = S + 2 * (T * 2 ^ j)
+lj : 0 ≤ log (↑j + 1)
+jl : 0 ≤ ↑j * log 2
+h6 : a * (↑j * log 2) ≤ q * (↑j * log 2)
+this : log (Q ν S) + M * S - log c + 1 + a * log B ≤ |log (Q ν S) + M * S - log c + 1 + a * log B|
+a✝ :
+  |log (Q ν S) + M * S - log c + 1 + a * log B| <
+    2 * (log (Q ν S) - log (Q ν (S + T * 2 ^ j))) - (log (Q ν S) - log (Q ν (S + 2 * (T * 2 ^ j)))) - q * ↑j * log 2 -
+      log (↑j + 1)
+⊢ False
+failed
+Q15alt/Alteradas.lean:769:9: error: unsolved goals
+case zero
+y : ℝ → ℝ
+K t₀ : ℝ
+hK : 0 < K
+ht : 0 < t₀
+hy : ∀ (t : ℝ), t₀ ≤ t → 0 ≤ y t
+h : ∀ (t : ℝ), t₀ ≤ t → y (2 * t) ≤ K * y t ^ 2
+⊢ K * y t₀ ≤ (K * y t₀) ^ 2
+Q15alt/Alteradas.lean:778:15: error: unsolved goals
+y : ℝ → ℝ
+K t₀ : ℝ
+hK : 0 < K
+ht : 0 < t₀
+hy : ∀ (t : ℝ), t₀ ≤ t → 0 ≤ y t
+h : ∀ (t : ℝ), t₀ ≤ t → y (2 * t) ≤ K * y t ^ 2
+i : ℕ
+ih : K * y (2 ^ i * t₀) ≤ (K * y t₀) ^ 2 ^ (i + 1)
+hi : t₀ ≤ 2 ^ i * t₀
+e : 2 ^ (i + 1) * t₀ = 2 * (2 ^ i * t₀)
+y0 : 0 ≤ y (2 ^ i * t₀)
+⊢ (K * y t₀) ^ (2 ^ i * 2) = (K * y t₀) ^ (2 ^ (i + 1) * 2)
+Q15alt/Alteradas.lean:777:40: error: Type mismatch
+  pow_le_pow_left₀ (mul_nonneg (le_of_lt hK) y0) ih 2
+has type
+  (K * y (2 ^ i * t₀)) ^ 2 ≤ ((K * y t₀) ^ 2 ^ (i + 1)) ^ 2
+but is expected to have type
+  (K * y (2 ^ i * t₀)) ^ 2 ≤ ((K * y t₀) ^ 2 ^ i) ^ 2
+Q15alt/Alteradas.lean:789:59: error: Application type mismatch: The argument
+  peq
+has type
+  z ≤ 1
+but is expected to have type
+  z < 1
+in the application
+  (one_lt_div z0).mpr peq
+Q15alt/Alteradas.lean:861:73: error: Application type mismatch: The argument
+  sub
+has type
+  ∀ (t : ℝ), t₀ ≤ t → Q ν (2 * t) / Q₀ (2 * t) ≤ K * (Q ν t / Q₀ t) ^ 1
+but is expected to have type
+  ∀ (t : ℝ), t₀ ≤ t → Q ν (2 * t) / Q₀ (2 * t) ≤ K * (Q ν t / Q₀ t) ^ 2
+in the application
+  iterada hK ht (fun t htt => LT.lt.le (div_pos (Senal.Q_pos h (LT.lt.trans_le ht htt)) (h0 t htt))) sub
+Q15alt/Alteradas.lean:917:65: error: Application type mismatch: The argument
+  ht
+has type
+  0 < t₀
+but is expected to have type
+  0 < t₀ / 2
+in the application
+  div_pos (log_pos ((one_lt_div z0).mpr peq)) ht
+Q15alt/Alteradas.lean:927:63: error: unsolved goals
+ν : Measure ℝ
+h : Senal ν
+Q₀ : ℝ → ℝ
+K t₀ A : ℝ
+hK : 0 < K
+ht : 0 < t₀
+h0 : ∀ (t : ℝ), t₀ ≤ t → 0 < Q₀ t
+hA : ∀ (t : ℝ), t₀ ≤ t → Q₀ t ≤ A
+sub : ∀ (t : ℝ), t₀ ≤ t → Q ν (2 * t) / Q₀ (2 * t) ≤ K * (Q ν t / Q₀ t) ^ 2
+z : ℝ := K * (Q ν t₀ / Q₀ t₀)
+peq : z < 1
+hz : z = K * (Q ν t₀ / Q₀ t₀)
+z0 : 0 < z
+M : ℝ := log (1 / z) / (t₀ / 2)
+hM : M = log (1 / z) / (t₀ / 2)
+M0 : 0 < M
+A0 : 0 < A
+i : ℕ
+hi : t₀ ≤ 2 ^ i * t₀
+h1 : K * (Q ν (2 ^ i * t₀) / Q₀ (2 ^ i * t₀)) ≤ (K * (Q ν t₀ / Q₀ t₀)) ^ 2 ^ i
+⊢ log (1 / z) * 2 = log (1 / z)
+Q15alt/Alteradas.lean:977:28: error: Type mismatch
+  quince_da_umbral h hq hS hT h15
+has type
+  ∃ M, 0 ≤ M ∧ ν (Iio M) = 0 ∧ ∃ c, 0 < c ∧ ∃ a, 0 ≤ a ∧ Umbral ν M c a
+but is expected to have type
+  ∃ M, 0 < M ∧ ν (Iio M) = 0 ∧ ∃ c, 0 < c ∧ ∃ a, 0 ≤ a ∧ Umbral ν M c a
+Q15alt/Alteradas.lean:986:51: error: Application type mismatch: The argument
+  h14
+has type
+  Catorce (q - 1) ν
+but is expected to have type
+  Catorce q ν
+in the application
+  @quince_da_brecha ν h q hq h14
+Q15alt/Alteradas.lean:1005:64: error: Application type mismatch: The argument
+  le_max_right ?m.440 ?m.441
+has type
+  ?m.441 ≤ max ?m.440 ?m.441
+but is expected to have type
+  1 ≤ max a 1 - 1
+in the application
+  brecha_da_catorce h M0 hM (le_max_right ?m.440 ?m.441)
+Q15alt/Alteradas.lean:1031:27: error: Application type mismatch: The argument
+  c0
+has type
+  0 < c
+but is expected to have type
+  0 ≤ c
+in the application
+  And.intro c0
+Q15alt/Alteradas.lean:1034:28: error: Application type mismatch: The argument
+  c0
+has type
+  0 ≤ c
+but is expected to have type
+  0 < c
+in the application
+  brecha_da_quince h hM c0
+Q15alt/Alteradas.lean:1062:34: error: linarith failed to find a contradiction
+case h
+ν : Measure ℝ
+h : Senal ν
+M : ℝ
+hM : ν (Iio M) = 0
+hb : ∀ (ε : ℝ), 0 < ε → ν (Iio (M + ε)) ≠ 0
+p c₀ t₀ : ℝ
+hp : 0 ≤ p
+hc : 0 < c₀
+ht : 0 < t₀
+K : ℝ
+K0 : 0 < K
+hK : ∀ (t : ℝ), t₀ ≤ t → cociente ν p c₀ (2 * t) ≤ K * cociente ν p c₀ t ^ 2
+t₁ : ℝ
+ht₁ : t₀ ≤ t₁
+t1 : 0 < t₁
+hlt : t₁ ^ (p - 1) * (rexp (M * t₁) * Q ν t₁) * K < c₀
+h' : Senal (corrida ν M)
+sub :
+  ∀ (t : ℝ), t₁ ≤ t → Q (corrida ν M) (2 * t) / (c₀ * (2 * t) ^ (-p)) ≤ K * (Q (corrida ν M) t / (c₀ * t ^ (-p))) ^ 2
+e : Q (corrida ν M) t₁ / (c₀ * t₁ ^ (-p)) = t₁ ^ p * Q (corrida ν M) t₁ / c₀
+a✝ : c₀ ≤ K * (t₁ ^ p * (rexp (M * t₁) * Q ν t₁))
+⊢ False
+failed
+Q15alt/Alteradas.lean:1080:26: error: Application type mismatch: The argument
+  h2
+has type
+  B ≤ t ^ (p - 1) * (rexp (M * t) * Q ν t)
+but is expected to have type
+  B ≤ t ^ p * (rexp (M * t) * Q ν t)
+in the application
+  mul_le_mul h1 h2
+Q15alt/Alteradas.lean:1104:46: error: Application type mismatch: The argument
+  hn
+has type
+  ¬0 ≤ M
+but is expected to have type
+  ¬?m.322 < ?m.323
+in the application
+  not_lt.mp hn
+Q15alt/Alteradas.lean:1109:66: error: Application type mismatch: The argument
+  M0
+has type
+  0 ≤ M
+but is expected to have type
+  0 < M
+in the application
+  tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero p M M0
+Q15alt/Alteradas.lean:1136:40: error: linarith failed to find a contradiction
+case neg.h
+ν : Measure ℝ
+h : Senal ν
+Q₀ : ℝ → ℝ
+K t₀ A : ℝ
+hK : 0 < K
+ht : 0 < t₀
+h0 : ∀ (t : ℝ), t₀ ≤ t → 0 < Q₀ t
+hA : ∀ (t : ℝ), t₀ ≤ t → Q₀ t ≤ A
+sub : ∀ (t : ℝ), t₀ ≤ t → Q ν (2 * t) / Q₀ (2 * t) ≤ K * (Q ν t / Q₀ t) ^ 2
+t₁ : ℝ
+ht₁ : t₀ ≤ t₁
+hlt : Q ν t₁ * K < 2 * Q₀ t₁
+q0 : 0 < Q₀ t₁
+a✝ : Q₀ t₁ ≤ K * Q ν t₁
+⊢ False
+failed
+Q15alt/Alteradas.lean:1156:75: error: Type mismatch
+  hv t htt'
+has type
+  t * varianza ν t ≤ p
+but is expected to have type
+  t ^ 2 * varianza ν t ≤ p
+Q15alt/Alteradas.lean:1212:4: error: Type mismatch
+  mono self_mem_Ici (interior_subset hx) (interior_subset hx)
+has type
+  (fun t => media ν t - p / t) t₀ ≤ (fun t => media ν t - p / t) x
+but is expected to have type
+  s ≤ media ν x - p / x
+Q15alt/Alteradas.lean:1258:2: error: Type mismatch
+  LE.le.trans (Finset.sum_le_sum term) ?m.853
+has type
+  ∑ i ∈ Finset.Icc 1 n, exceso q (coste (Q ν) S T) i / (↑i + 2) ≤ ?m.852
+but is expected to have type
+  ∑ j ∈ Finset.Icc 1 n, exceso (q - 1) (coste (Q ν) S T) j / (↑j + 2) ≤ q * log (1 + T / S) * log (↑n + 2)
+Q15alt/Alteradas.lean:1300:2: error: Type mismatch
+  mul_le_mul_of_nonneg_left (pesos_arriba n) K0
+has type
+  q * log (1 + T / S) * ∑ j ∈ Finset.Icc 1 n, 1 / (↑j + 2) ≤ q * log (1 + T / S) * log (↑n + 2)
+but is expected to have type
+  q * log (1 + T / S) * ∑ i ∈ Finset.Icc 1 n, 1 / (↑i + 2) ≤ q * log (T / S) * log (↑n + 2)
+Q15alt/Alteradas.lean:1309:44: error: Type mismatch
+  hg
+has type
+  p ≤ t₀ * media ν t₀
+but is expected to have type
+  p < t₀ * media ν t₀
+Q15alt/Alteradas.lean:1316:6: error: Application type mismatch: The argument
+  LT.lt.trans_le hi (mul_le_mul_of_nonneg_left (media_ge h hM t0) (LT.lt.le t0))
+has type
+  max p 0 < t * media ν t
+but is expected to have type
+  max p 0 ≤ t * media ν t
+in the application
+  ⟨fun u hu => LE.le.trans (hv u (LE.le.trans htt hu)) (le_max_left p 0),
+    LT.lt.trans_le hi (mul_le_mul_of_nonneg_left (media_ge h hM t0) (LT.lt.le t0))⟩

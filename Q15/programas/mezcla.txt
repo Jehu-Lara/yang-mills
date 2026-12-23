@@ -1,0 +1,10 @@
+una masa: max y(2t)/y(t)^2 = 1.000000 (debe ser <= 1)
+  w=0.5  L/m=1e+01  K=2.8126   limite 1/w^2=4.00
+  w=0.5  L/m=1e+02  K=3.8875   limite 1/w^2=4.00
+  w=0.5  L/m=1e+04  K=3.9999   limite 1/w^2=4.00
+  w=0.5  L/m=1e+06  K=4.0000   limite 1/w^2=4.00
+  w=0.2  L/m=1e+01  K=16.1198   limite 1/w^2=25.00
+  w=0.2  L/m=1e+02  K=24.1338   limite 1/w^2=25.00
+  w=0.2  L/m=1e+04  K=24.9991   limite 1/w^2=25.00
+  w=0.2  L/m=1e+06  K=25.0000   limite 1/w^2=25.00
+masas uniformes en [1,2]: y(2t)/y(t)^2 en t=5,10,20,40,80: 1.076 2.518 5.625 11.949 24.668

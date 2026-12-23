@@ -1,0 +1,15 @@
+a) Maxwell libre. (r_{j+1}-r_j)/log 2 debe tender al exponente p; (15) admite q
+   diferencias por mitad 0: q=10  pendientes j=5,10,20: 10.6581 11.9557 12.0000   suma de (15) hasta n=10, 20, 24: 0.00 0.02 0.64
+   diferencias por mitad 1: q=12  pendientes j=5,10,20: 12.0696 13.9336 13.9999   suma de (15) hasta n=10, 20, 24: 0.00 0.00 0.00
+   diferencias por mitad 2: q=14  pendientes j=5,10,20: 13.4019 15.9074 15.9999   suma de (15) hasta n=10, 20, 24: 0.00 0.00 0.00
+   r_24 con paso 0.64, 0.32, 0.16, 0.08: 175.4071742737 175.4133360974 175.4133399736 175.4133399736
+b) Escalar libre con masa s (umbral 2s). C(s) = menor constante de (15), q=10
+    s        C(s)    max exceso   suma   n donde deja de crecer
+  2^-0      0.0000      0.000     0.000   0
+  2^-2      0.0000      0.000     0.000   0
+  2^-4      0.0000      0.000     0.000   0
+  2^-8      0.0000      0.000     0.000   0
+  2^-12     0.0000      0.000     0.000   0
+  2^-16     0.0000      0.000     0.000   0
+  2^-24     0.3803      6.281     1.294   28
+  2^-32     1.5953     17.103     5.924   39

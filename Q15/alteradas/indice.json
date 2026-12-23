@@ -1,0 +1,254 @@
+[
+[
+"ok1",
+"nucleo",
+"control sin cambio",
+7,
+64
+],
+[
+"ok2",
+"quince_da_brecha",
+"control sin cambio",
+65,
+74
+],
+[
+"ok3",
+"sin_constante_de_escala",
+"control sin cambio",
+75,
+100
+],
+[
+"ok4",
+"brecha_da_quince",
+"control sin cambio",
+101,
+157
+],
+[
+"ok5",
+"iterada",
+"control sin cambio",
+158,
+172
+],
+[
+"ok6",
+"una_escala",
+"control sin cambio",
+173,
+236
+],
+[
+"ok7",
+"quince_es_grosor",
+"control sin cambio",
+237,
+244
+],
+[
+"ok8",
+"quince_es_brecha",
+"control sin cambio",
+245,
+272
+],
+[
+"ok9",
+"K_exacta",
+"control sin cambio",
+273,
+325
+],
+[
+"ok10",
+"una_escala_exacta",
+"control sin cambio",
+326,
+359
+],
+[
+"ok11",
+"dicotomia",
+"control sin cambio",
+360,
+374
+],
+[
+"ok12",
+"media_contra_varianza",
+"control sin cambio",
+375,
+416
+],
+[
+"ok13",
+"media_contra_varianza_exacta",
+"control sin cambio",
+417,
+432
+],
+[
+"ok14",
+"varianza_da_quince",
+"control sin cambio",
+433,
+472
+],
+[
+"m1",
+"nucleo",
+"conclusion: exponente q -> q-1",
+473,
+530
+],
+[
+"m2",
+"nucleo",
+"resto: 1 -> j",
+531,
+588
+],
+[
+"m3",
+"quince_da_brecha",
+"(14): q -> q-1",
+589,
+598
+],
+[
+"m4",
+"sin_constante_de_escala",
+"(14): q -> q-1",
+599,
+624
+],
+[
+"m5",
+"sin_constante_de_escala",
+"el limite puede tener brecha hasta 1",
+625,
+650
+],
+[
+"m6",
+"brecha_da_quince",
+"q >= a -> q >= a-1",
+651,
+707
+],
+[
+"m7",
+"brecha_da_quince",
+"borde M -> M-1",
+708,
+764
+],
+[
+"m8",
+"iterada",
+"exponente 2^i -> 2^(i+1)",
+765,
+779
+],
+[
+"m9",
+"una_escala",
+"K y < 1 -> K y <= 1",
+780,
+843
+],
+[
+"m10",
+"una_escala",
+"cuadrado -> primera potencia",
+844,
+907
+],
+[
+"m11",
+"una_escala",
+"cota del borde por 2",
+908,
+971
+],
+[
+"m12",
+"quince_es_grosor",
+"borde M >= 0 -> M > 0",
+972,
+979
+],
+[
+"m13",
+"quince_es_brecha",
+"(14): q -> q-1",
+980,
+1007
+],
+[
+"m14",
+"quince_es_brecha",
+"umbral con c >= 0",
+1008,
+1035
+],
+[
+"m15",
+"K_exacta",
+"exponente p -> p-1",
+1036,
+1088
+],
+[
+"m16",
+"una_escala_exacta",
+"borde M > 0 -> M >= 0",
+1089,
+1122
+],
+[
+"m17",
+"dicotomia",
+"la senal, 1/K -> 2/K",
+1123,
+1137
+],
+[
+"m18",
+"media_contra_varianza",
+"fluctuacion t^2 Var -> t Var",
+1138,
+1179
+],
+[
+"m19",
+"media_contra_varianza",
+"media - p/t0 -> media - p/(2 t0)",
+1180,
+1221
+],
+[
+"m20",
+"varianza_da_quince",
+"(15): q -> q-1",
+1222,
+1261
+],
+[
+"m21",
+"varianza_da_quince",
+"constante: log(1+T/S) -> log(T/S)",
+1262,
+1301
+],
+[
+"m22",
+"media_contra_varianza_exacta",
+"media > p -> media >= p",
+1302,
+1317
+]
+]

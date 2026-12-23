@@ -1,0 +1,10 @@
+name = "q15"
+defaultTargets = ["Q15"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.27.0"
+
+[[lean_lib]]
+name = "Q15"

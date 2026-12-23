@@ -1,0 +1,12 @@
+control k1(1)=0.6019072302 (tabla 0.6019072302); empalme de serie e integral en 5e-3: 3.1e-10
+a) campo libre de masa 1 (umbral 2), t en unidades de 1/masa
+  phi^2: (tK1)^2                     K=  0.9975 (en t=0.020)  primer t0 con K y<1: 0.020   cota de masa 1.902
+  peso de espin 0, orden 1/2         K=  0.9995 (en t=0.052)  primer t0 con K y<1: 0.052   cota de masa 1.621
+  peso de espin 2, orden 5/2         K=  0.9977 (en t=0.052)  primer t0 con K y<1: 0.052   cota de masa 1.754
+b) juguete: particula de masa 1 con residuo Z y continuo desde m1
+  m1=1.5, residuo 0.3 x dualidad     K=  1.0000 (en t=0.052)  primer t0 con K y<1: 0.052   cota de masa 0.579
+  m1=1.5, residuo 1.0 x dualidad     K=  1.5640 (en t=2.430)  primer t0 con K y<1: 11.111   cota de masa 0.541
+  m1=1.5, residuo 3.0 x dualidad     K=  2.4463 (en t=2.071)  primer t0 con K y<1: 15.302   cota de masa 0.505
+  m1=2.0, residuo 0.3 x dualidad     K=  2.4144 (en t=2.430)  primer t0 con K y<1: 13.039   cota de masa 0.519
+  m1=2.0, residuo 1.0 x dualidad     K=  3.3387 (en t=1.912)  primer t0 con K y<1: 16.576   cota de masa 0.484
+  m1=2.0, residuo 3.0 x dualidad     K=  4.4192 (en t=1.629)  primer t0 con K y<1: 19.453   cota de masa 0.452

@@ -1,0 +1,37 @@
+ok1   nucleo                        control sin cambio                       errores=0  como se esperaba
+ok2   quince_da_brecha              control sin cambio                       errores=0  como se esperaba
+ok3   sin_constante_de_escala       control sin cambio                       errores=0  como se esperaba
+ok4   brecha_da_quince              control sin cambio                       errores=0  como se esperaba
+ok5   iterada                       control sin cambio                       errores=0  como se esperaba
+ok6   una_escala                    control sin cambio                       errores=0  como se esperaba
+ok7   quince_es_grosor              control sin cambio                       errores=0  como se esperaba
+ok8   quince_es_brecha              control sin cambio                       errores=0  como se esperaba
+ok9   K_exacta                      control sin cambio                       errores=0  como se esperaba
+ok10  una_escala_exacta             control sin cambio                       errores=0  como se esperaba
+ok11  dicotomia                     control sin cambio                       errores=0  como se esperaba
+ok12  media_contra_varianza         control sin cambio                       errores=0  como se esperaba
+ok13  media_contra_varianza_exacta  control sin cambio                       errores=0  como se esperaba
+ok14  varianza_da_quince            control sin cambio                       errores=0  como se esperaba
+m1    nucleo                        conclusion: exponente q -> q-1           errores=1  como se esperaba
+m2    nucleo                        resto: 1 -> j                            errores=1  como se esperaba
+m3    quince_da_brecha              (14): q -> q-1                           errores=1  como se esperaba
+m4    sin_constante_de_escala       (14): q -> q-1                           errores=1  como se esperaba
+m5    sin_constante_de_escala       el limite puede tener brecha hasta 1     errores=1  como se esperaba
+m6    brecha_da_quince              q >= a -> q >= a-1                       errores=1  como se esperaba
+m7    brecha_da_quince              borde M -> M-1                           errores=1  como se esperaba
+m8    iterada                       exponente 2^i -> 2^(i+1)                 errores=3  como se esperaba
+m9    una_escala                    K y < 1 -> K y <= 1                      errores=1  como se esperaba
+m10   una_escala                    cuadrado -> primera potencia             errores=1  como se esperaba
+m11   una_escala                    cota del borde por 2                     errores=2  como se esperaba
+m12   quince_es_grosor              borde M >= 0 -> M > 0                    errores=1  como se esperaba
+m13   quince_es_brecha              (14): q -> q-1                           errores=2  como se esperaba
+m14   quince_es_brecha              umbral con c >= 0                        errores=2  como se esperaba
+m15   K_exacta                      exponente p -> p-1                       errores=2  como se esperaba
+m16   una_escala_exacta             borde M > 0 -> M >= 0                    errores=2  como se esperaba
+m17   dicotomia                     la senal, 1/K -> 2/K                     errores=1  como se esperaba
+m18   media_contra_varianza         fluctuacion t^2 Var -> t Var             errores=1  como se esperaba
+m19   media_contra_varianza         media - p/t0 -> media - p/(2 t0)         errores=1  como se esperaba
+m20   varianza_da_quince            (15): q -> q-1                           errores=1  como se esperaba
+m21   varianza_da_quince            constante: log(1+T/S) -> log(T/S)        errores=1  como se esperaba
+m22   media_contra_varianza_exacta  media > p -> media >= p                  errores=2  como se esperaba
+errores fuera de las copias: 0 | no esperados: 0

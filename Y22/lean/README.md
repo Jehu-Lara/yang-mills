@@ -23,7 +23,7 @@ lake build
 lake env lean --run Repite.lean Y22.Impar
 ~~~
 
-The archived outputs come from calling `lean` on each file. A full `lake build` of this package was still running when it was uploaded; the first modules had passed.
+`lake build` completed without errors on 23 December 2026 (Windows, prebuilt Mathlib). The archived outputs come from calling `lean` on each file.
 
 `axiomas.txt` lists the axioms of the main theorems: `propext`, `Classical.choice`, `Quot.sound`. `repeticion_nucleo.txt` is the output of the replay. It uses Lean's own kernel, not an independent checker. Comments in the code are in Spanish.
 
