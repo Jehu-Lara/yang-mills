@@ -1,0 +1,336 @@
+Y22/Alteradas.lean:413:2: error: linarith failed to find a contradiction
+case h
+a b : SU2
+h0 : ∀ (u : SU2), sU u = xi 0 u
+a0 a1 a2 a3 : ℝ
+ha : a0 ^ 2 + a1 ^ 2 + a2 ^ 2 + a3 ^ 2 = 1
+b0 b1 b2 b3 : ℝ
+hb : b0 ^ 2 + b1 ^ 2 + b2 ^ 2 + b3 ^ 2 = 1
+p0 : xi 0 (a * b) = a0 * b0 - a1 * b1 - a2 * b2 - a3 * b3
+p1 : xi 1 (a * b) = a0 * b1 + a1 * b0 - a2 * b3 + a3 * b2
+p2 : xi 2 (a * b) = a2 * b0 - a3 * b1 + a0 * b2 + a1 * b3
+p3 : xi 3 (a * b) = a2 * b1 + a3 * b0 + a0 * b3 - a1 * b2
+q0 : xi 0 (b * a) = b0 * a0 - b1 * a1 - b2 * a2 - b3 * a3
+q1 : xi 1 (b * a) = b0 * a1 + b1 * a0 - b2 * a3 + b3 * a2
+q2 : xi 2 (b * a) = b2 * a0 - b3 * a1 + b0 * a2 + b1 * a3
+q3 : xi 3 (b * a) = b2 * a1 + b3 * a0 + b0 * a3 - b1 * a2
+lag :
+  (a1 * b1 + a2 * b2 + a3 * b3) ^ 2 =
+    (1 - a0 ^ 2) * (1 - b0 ^ 2) - ((a3 * b2 - a2 * b3) ^ 2 + (a1 * b3 - a3 * b1) ^ 2 + (a2 * b1 - a1 * b2) ^ 2)
+k1 : 0 ≤ (2 * (a0 * b0) - (a1 * b1 + a2 * b2 + a3 * b3)) ^ 2
+k2 : a0 ^ 2 * b0 ^ 2 ≤ a0 ^ 2
+a✝ :
+  a0 ^ 2 + b0 ^ 2 + (a0 * b0 - a1 * b1 - a2 * b2 - a3 * b3) ^ 2 <
+    1 -
+      ((a0 * b0 - a1 * b1 - a2 * b2 - a3 * b3 - (b0 * a0 - b1 * a1 - b2 * a2 - b3 * a3)) ^ 2 +
+              (a0 * b1 + a1 * b0 - a2 * b3 + a3 * b2 - (b0 * a1 + b1 * a0 - b2 * a3 + b3 * a2)) ^ 2 +
+            (a2 * b0 - a3 * b1 + a0 * b2 + a1 * b3 - (b2 * a0 - b3 * a1 + b0 * a2 + b1 * a3)) ^ 2 +
+          (a2 * b1 + a3 * b0 + a0 * b3 - a1 * b2 - (b2 * a1 + b3 * a0 + b0 * a3 - b1 * a2)) ^ 2) /
+        8
+⊢ False
+failed
+Y22/Alteradas.lean:446:55: error: linarith failed to find a contradiction
+case h
+d : ℕ
+R : Ret d
+β r l : ℝ
+φ : R.C SU2 → ℝ
+h : Hue (KK R β) r l φ
+hR : Conm R
+r0 : 0 ≤ r
+f : R.C SU2 → ℝ
+hf : Continuous f
+hi : ∀ (g : R.V → SU2) (y : R.C SU2), f (act R g y) = f y
+o : (I fun x => f x * φ x ^ 2) = 0
+hw : Peso (wb sU β)
+hK : Nu (KK R β)
+sK : Sim (KK R β)
+hφ : Continuous φ
+c2 : Continuous fun x => f x ^ 2
+one : ∀ (g : R.V → SU2) (y : R.C SU2), (fun x => 1) (act R g y) = (fun x => 1) y
+N : ℝ := nr fun x => f x * φ x
+a1 : (J R β φ fun p => f p.1 ^ 2) = l * N
+a2 : (J R β φ fun p => f p.2 ^ 2) = l * N
+a3 : (J R β φ fun p => f p.1 * f p.2) ≤ r * l * N
+e :
+  (J R β φ fun p => (f p.1 - f p.2) ^ 2) =
+    (1 * J R β φ fun p => 1 * f p.1 ^ 2 + 1 * f p.2 ^ 2) + -2 * J R β φ fun p => f p.1 * f p.2
+a✝ : (1 * (1 * (l * N) + 1 * (l * N)) + -2 * J R β φ fun p => f p.1 * f p.2) < 3 * (1 - r) * (l * N)
+⊢ False
+failed
+Y22/Alteradas.lean:451:81: error: Type mismatch
+  Complex.neg_re ?m.13
+has type
+  (-?m.13).re = -Complex.re ?m.13
+but is expected to have type
+  (-g.m 0 0).re = (g.m 0 0).re
+Y22/Alteradas.lean:571:2: error: linarith failed to find a contradiction
+case h
+d : ℕ
+R : Ret d
+β r l : ℝ
+φ : R.C SU2 → ℝ
+n : ℕ
+inst✝¹ : NeZero n
+inst✝ : Nonempty R.V
+i j : Fin d
+D : Dos R n i j
+h : Hue (KK R β) r l φ
+r0 : 0 ≤ r
+r1 : r < 1
+b0 : 0 < β
+ci : R.V → ZMod n
+hci : Coord R i n ci
+cj : R.V → ZMod n
+hcj : Coord R j n cj
+hij : i ≠ j
+f : Fin 3 → R.V → R.C SU2 → ℝ := fun k v x => ![sU (P R x i v n), sU (P R x j v n), sU (P R x i v n * P R x j v n)] k
+cf : ∀ (k : Fin 3) (v : R.V), Continuous (f k v)
+conj : ∀ (a u : SU2), sU (a * u * a⁻¹) = sU u
+inv : ∀ (k : Fin 3) (v : R.V) (g : R.V → SU2) (x : R.C SU2), f k v (act R g x) = f k v x
+med : ∀ (k : Fin 3) (v : R.V), (I fun x => f k v x * φ x ^ 2) = 0
+cF : Continuous fun p => ∑ v, ∑ k, f k v p.1 ^ 2
+cG : Continuous fun p => ∑ v, ∑ k, (f k v p.1 - f k v p.2) ^ 2
+dir : (2 * (1 - r) * J R β φ fun p => ∑ v, ∑ k, f k v p.1 ^ 2) ≤ J R β φ fun p => ∑ v, ∑ k, (f k v p.1 - f k v p.2) ^ 2
+sub : ∀ (p : R.C SU2 × R.C SU2), ∑ v, ∑ k, (f k v p.1 - f k v p.2) ^ 2 ≤ 6 * ↑n ^ 2 * S R p
+Js : ℝ := J R β φ (S R)
+J1 : (J R β φ fun p => ∑ v, ∑ k, (f k v p.1 - f k v p.2) ^ 2) ≤ 6 * ↑n ^ 2 * Js
+e1 : (J R β φ fun p => 6 * ↑n ^ 2 * S R p) = 6 * ↑n ^ 2 * Js
+c : ℝ := ↑(Fintype.card R.V)
+inf : ∀ (p : R.C SU2 × R.C SU2), c / 2 * 1 + -(↑n ^ 4 / 2) * S R p ≤ ∑ v, ∑ k, f k v p.1 ^ 2
+J2 : c / 2 * l + -(↑n ^ 4 / 2) * J R β φ (S R) ≤ J R β φ fun p => ∑ v, ∑ k, f k v p.1 ^ 2
+en : β * J R β φ (S R) ≤ l * (1 + 8 * (c * ↑d) * (1 + Real.log (2 * √(β * (2 * ↑d + 1)) + 3)))
+V1 : 1 ≤ c
+l0 : 0 < l
+lg : 0 ≤ Real.log (2 * √(β * (2 * ↑d + 1)) + 3)
+Je : Js ≤ l * c * eps d β
+s1 : 0 < 1 - r
+lc : 0 < l * c
+k1 : 2 * (1 - r) * (c / 2 * l + -(↑n ^ 4 / 2) * J R β φ (S R)) ≤ 2 * (1 - r) * J R β φ fun p => ∑ v, ∑ k, f k v p.1 ^ 2
+k2 : (1 - r) * (c * l) ≤ Js * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4)
+k3 : Js * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4) ≤ l * c * eps d β * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4)
+k4 : l * c * (1 - r) ≤ l * c * (eps d β * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4))
+this : 1 - r ≤ eps d β * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4)
+a✝ : 3 * ↑n ^ 2 * eps d β < (1 - r) * (1 - ↑n ^ 4 * eps d β)
+⊢ False
+failed
+Y22/Alteradas.lean:691:2: error: linarith failed to find a contradiction
+case h
+d : ℕ
+R : Ret d
+β r l : ℝ
+φ : R.C SU2 → ℝ
+n : ℕ
+inst✝¹ : NeZero n
+inst✝ : Nonempty R.V
+i j : Fin d
+D : Dos R n i j
+h : Hue (KK R β) r l φ
+r0 : 0 ≤ r
+r1 : r < 1
+b0 : 0 < β
+ci : R.V → ZMod n
+hci : Coord R i n ci
+cj : R.V → ZMod n
+hcj : Coord R j n cj
+hij : i ≠ j
+f : Fin 3 → R.V → R.C SU2 → ℝ := fun k v x => ![sU (P R x i v n), sU (P R x j v n), sU (P R x i v n * P R x j v n)] k
+cf : ∀ (k : Fin 3) (v : R.V), Continuous (f k v)
+conj : ∀ (a u : SU2), sU (a * u * a⁻¹) = sU u
+inv : ∀ (k : Fin 3) (v : R.V) (g : R.V → SU2) (x : R.C SU2), f k v (act R g x) = f k v x
+med : ∀ (k : Fin 3) (v : R.V), (I fun x => f k v x * φ x ^ 2) = 0
+cF : Continuous fun p => ∑ v, ∑ k, f k v p.1 ^ 2
+cG : Continuous fun p => ∑ v, ∑ k, (f k v p.1 - f k v p.2) ^ 2
+dir : (2 * (1 - r) * J R β φ fun p => ∑ v, ∑ k, f k v p.1 ^ 2) ≤ J R β φ fun p => ∑ v, ∑ k, (f k v p.1 - f k v p.2) ^ 2
+sub : ∀ (p : R.C SU2 × R.C SU2), ∑ v, ∑ k, (f k v p.1 - f k v p.2) ^ 2 ≤ 6 * ↑n ^ 2 * S R p
+Js : ℝ := J R β φ (S R)
+J1 : (J R β φ fun p => ∑ v, ∑ k, (f k v p.1 - f k v p.2) ^ 2) ≤ 6 * ↑n ^ 2 * Js
+e1 : (J R β φ fun p => 6 * ↑n ^ 2 * S R p) = 6 * ↑n ^ 2 * Js
+c : ℝ := ↑(Fintype.card R.V)
+inf : ∀ (p : R.C SU2 × R.C SU2), c / 2 * 1 + -(↑n ^ 4 / 2) * S R p ≤ ∑ v, ∑ k, f k v p.1 ^ 2
+J2 : c / 2 * l + -(↑n ^ 4 / 2) * J R β φ (S R) ≤ J R β φ fun p => ∑ v, ∑ k, f k v p.1 ^ 2
+en : β * J R β φ (S R) ≤ l * (1 + 8 * (c * ↑d) * (1 + Real.log (2 * √(β * (2 * ↑d + 1)) + 3)))
+V1 : 1 ≤ c
+l0 : 0 < l
+lg : 0 ≤ Real.log (2 * √(β * (2 * ↑d + 1)) + 3)
+Je : Js ≤ l * c * eps d β
+s1 : 0 < 1 - r
+lc : 0 < l * c
+k1 : 2 * (1 - r) * (c / 2 * l + -(↑n ^ 4 / 2) * J R β φ (S R)) ≤ 2 * (1 - r) * J R β φ fun p => ∑ v, ∑ k, f k v p.1 ^ 2
+k2 : (1 - r) * (c * l) ≤ Js * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4)
+k3 : Js * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4) ≤ l * c * eps d β * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4)
+k4 : l * c * (1 - r) ≤ l * c * (eps d β * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4))
+this : 1 - r ≤ eps d β * (6 * ↑n ^ 2 + (1 - r) * ↑n ^ 4)
+a✝ : 6 * ↑n ^ 2 * eps d β < (1 - r) * (1 - ↑n ^ 2 * eps d β)
+⊢ False
+failed
+Y22/Alteradas.lean:705:2: error: ring failed, ring expressions not equal
+u t : SU2
+hu : xi 0 u ^ 2 + xi 1 u ^ 2 + xi 2 u ^ 2 + xi 3 u ^ 2 = 1
+ht : xi 0 t ^ 2 + xi 1 t ^ 2 + xi 2 t ^ 2 + xi 3 t ^ 2 = 1
+⊢ -1 / 12 = 0
+Y22/Alteradas.lean:725:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  I fun u => Kp (Kh κ v) (m + m + 1) (p, 1) (p, u) * F u
+in the target expression
+  0 ≤ I fun u => Kp (Kh κ v) (m + m + 2) (p, 1) (p, u) * F u
+
+G P V : Type
+inst✝⁴ : GC G
+inst✝³ : GC P
+inst✝² : Fintype V
+inst✝¹ : DecidableEq V
+κ : P → (V → G) → P → ℝ
+h : Ari κ
+v : V
+m : ℕ
+ι : Type
+inst✝ : Fintype ι
+F : G → ℝ
+hF : Continuous F
+ζ : ι → G → ℝ
+hζ : ∀ (a : ι), Continuous (ζ a)
+hd : ∀ (u t : G), F (u * t⁻¹) = ∑ a, ζ a u * ζ a t
+cK : Nu (Kh κ v)
+sK : Sim (Kh κ v)
+ck : Nu (Kp (Kh κ v) m)
+p : P
+c1 : Continuous fun x => Kp (Kh κ v) m (p, 1) x.2 * Kp (Kh κ v) m x.2 (p, x.1) * F x.1
+e1 :
+  (I fun u => Kp (Kh κ v) (m + m + 1) (p, 1) (p, u) * F u) =
+    I fun x => I fun u' => Kp (Kh κ v) m (p, 1) x * Kp (Kh κ v) m x (p, u') * F u'
+⊢ 0 ≤ I fun u => Kp (Kh κ v) (m + m + 2) (p, 1) (p, u) * F u
+Y22/Alteradas.lean:787:20: error: linarith failed to find a contradiction
+case h
+d : ℕ
+R' : Ret d
+β r l : ℝ
+m : ℕ
+hR : Conm (Ret.cons (m + m + 2) R')
+φ : (Ret.cons (m + m + 2) R').C SU2 → ℝ
+h : Hue (KK (Ret.cons (m + m + 2) R') β) r l φ
+r0 : 0 ≤ r
+r1 : r < 1
+v : R'.V
+hw : Peso (wb sU β)
+cs : Continuous fun x => sU (P (Ret.cons (m + m + 2) R') x 0 (0, v) (m + m + 2)) ^ 2
+hφ : Continuous φ
+key : 0 ≤ (I fun x => sU (P (Ret.cons (m + m + 2) R') x 0 (0, v) (m + m + 2)) ^ 2 * φ x ^ 2) - 1 / 4 * 1
+e :
+  (fun x => (sU (P (Ret.cons (m + m + 2) R') x 0 (0, v) (m + m + 2)) ^ 2 - 1 / 4) * φ x ^ 2) = fun x =>
+    sU (P (Ret.cons (m + m + 2) R') x 0 (0, v) (m + m + 2)) ^ 2 * φ x ^ 2 - 1 / 4 * φ x ^ 2
+this : (I fun x => φ x ^ 2) = 1
+a✝ : (I fun x => sU (P (Ret.cons (m + m + 2) R') x 0 (0, v) (m + m + 2)) ^ 2 * φ x ^ 2) < 1 / 3
+⊢ False
+failed
+Y22/Alteradas.lean:842:30: error: Application type mismatch: The argument
+  k2
+has type
+  l * c * (1 - r) ≤ l * c * (4 * ↑n ^ 2 * eps d β)
+but is expected to have type
+  l * c * (1 - r) ≤ l * c * (3 * ↑n ^ 2 * eps d β)
+in the application
+  le_of_mul_le_mul_left k2
+Y22/Alteradas.lean:897:30: error: Application type mismatch: The argument
+  k2
+has type
+  l * c * (1 - r) ≤ l * c * (4 * ↑n ^ 2 * eps d β)
+but is expected to have type
+  l * c * (1 - r) ≤ l * c * (4 * ↑n * eps d β)
+in the application
+  le_of_mul_le_mul_left k2
+Y22/Alteradas.lean:924:51: error: Application type mismatch: The argument
+  tam v
+has type
+  0 ≤ I fun x => sU (P R x i v n) ^ 2 * φ x ^ 2
+but is expected to have type
+  1 / 4 ≤ I fun x => f v x ^ 2 * φ x ^ 2
+in the application
+  mul_le_mul_of_nonneg_left (tam v)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Y22/Alteradas.lean:959:87: error: unsolved goals
+m : ℕ
+β r : ℝ
+b0 : 0 < β
+r0 : 0 ≤ r
+r1 : r < 1
+h : HuecoT (m + m + 2) β r
+l : ℝ
+φ : (Cubo (m + m + 2)).C SU2 → ℝ
+hh : Hue (KK (Cubo (m + m + 2)) β) r l φ
+D : Dos (Cubo (m + m + 2)) (m + m + 2) 0 1
+this : Nonempty (Ret.cons (m + m + 2) (Ret.cons (m + m + 2) T0)).V
+a : 1 - r ≤ 4 * ↑(m + m + 2) ^ 2 * eps (0 + 1 + 1 + 1) β
+⊢ ↑m * Real.log (3 + √(β * 7) * 2) * β⁻¹ * 768 + ↑m * β⁻¹ * 800 + ↑m ^ 2 * Real.log (3 + √(β * 7) * 2) * β⁻¹ * 384 +
+          ↑m ^ 2 * β⁻¹ * 400 +
+        Real.log (3 + √(β * 7) * 2) * β⁻¹ * 384 +
+      β⁻¹ * 400 =
+    ↑m * Real.log (3 + √(β * 7) * 2) * β⁻¹ * 384 + ↑m * β⁻¹ * 800 + ↑m ^ 2 * Real.log (3 + √(β * 7) * 2) * β⁻¹ * 192 +
+          ↑m ^ 2 * β⁻¹ * 400 +
+        Real.log (3 + √(β * 7) * 2) * β⁻¹ * 192 +
+      β⁻¹ * 400
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Y22/Alteradas.lean:973:91: error: unsolved goals
+m : ℕ
+β r : ℝ
+b0 : 0 < β
+r0 : 0 ≤ r
+r1 : r < 1
+h : HuecoT (m + m + 2) β r
+l : ℝ
+φ : (Cubo (m + m + 2)).C SU2 → ℝ
+hh : Hue (KK (Cubo (m + m + 2)) β) r l φ
+D : Dos (Cubo (m + m + 2)) (m + m + 2) 0 1
+this : Nonempty (Ret.cons (m + m + 2) (Ret.cons (m + m + 2) T0)).V
+a : 1 - r ≤ 4 * ↑(m + m + 2) ^ 2 * eps (0 + 1 + 1 + 1) β
+⊢ ↑m * Real.log (3 + √(β * 7) * 2) * β⁻¹ * 768 + ↑m * β⁻¹ * 800 + ↑m ^ 2 * Real.log (3 + √(β * 7) * 2) * β⁻¹ * 384 +
+          ↑m ^ 2 * β⁻¹ * 400 +
+        Real.log (3 + √(β * 7) * 2) * β⁻¹ * 384 +
+      β⁻¹ * 400 =
+    ↑m * Real.log (3 + √(β * 7) * 2) * β⁻¹ ^ 2 * 768 + ↑m * β⁻¹ ^ 2 * 800 +
+            ↑m ^ 2 * Real.log (3 + √(β * 7) * 2) * β⁻¹ ^ 2 * 384 +
+          ↑m ^ 2 * β⁻¹ ^ 2 * 400 +
+        Real.log (3 + √(β * 7) * 2) * β⁻¹ ^ 2 * 384 +
+      β⁻¹ ^ 2 * 400
+Y22/Alteradas.lean:1008:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 - e) / 2 ^ (j + 1)
+in the target expression
+  (1 - e) / 2 ^ j ≤ 1 - √r
+
+j k : ℕ
+e β : ℝ
+e0 : 0 ≤ e
+e1 : e < 1
+b0 : 0 < β
+hp :
+  Z (wW β) (Toro (2 ^ (j + 1)) (k + k + 2) (k + k + 2) (k + k + 2)) ^ 2 ≤
+    (1 + e) * Z (wW β) (Toro (2 ^ (j + 2)) (k + k + 2) (k + k + 2) (k + k + 2))
+J0 : 0 < 2 ^ j
+J1 : 1 ≤ 2 ^ j
+q1 : (1 - e) / 2 ^ j ≤ 1
+q0 : 0 < (1 - e) / 2 ^ j
+r : ℝ
+hr : r = 1 - (1 - e) / 2 ^ j
+r1 : r < 1
+r0 : 0 ≤ r
+her : e ≤ r ^ 2 ^ j
+sr0 : 0 ≤ √r
+sr1 : √r < 1
+h : 1 - √r ≤ 4 * ↑(k + k + 2) ^ 2 * (25 + 24 * Real.log (2 * √(7 * β) + 3)) / β
+s2 : √r ^ 2 = r
+this : (1 - e) / 2 ^ (j + 1) = (1 - r) / 2
+⊢ (1 - e) / 2 ^ j ≤ 1 - √r
+"FIN_Y22"
+
+real	1m47.773s
+user	0m0.260s
+sys	0m0.446s

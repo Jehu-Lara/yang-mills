@@ -1,0 +1,10 @@
+sin torsion                  log Z = 0.01883 +- 0.00034   serie 4u^4(6-2k)+256u^6 = 0.01859
+1 plano                      log Z = 0.01371 +- 0.00036   serie 4u^4(6-2k)+256u^6 = 0.01369
+2 planos que comparten eje   log Z = 0.00884 +- 0.00036   serie 4u^4(6-2k)+256u^6 = 0.00879
+3 con un eje comun           log Z = 0.00319 +- 0.00040   serie 4u^4(6-2k)+256u^6 = 0.00388
+2 planos opuestos            log Z = 0.00905 +- 0.00035   serie 4u^4(6-2k)+256u^6 = 0.00879
+triangulo                    log Z = 0.00368 +- 0.00035   serie 4u^4(6-2k)+256u^6 = 0.00388
+camino de 3                  log Z = 0.00356 +- 0.00037   serie 4u^4(6-2k)+256u^6 = 0.00388
+4 planos                     log Z = -0.00011 +- 0.00039   serie 4u^4(6-2k)+256u^6 = -0.00102
+W(0;0) medido 1.01128(0.00040)  cota Y=1.01260
+W(1 flujo) medido 0.00259  cota Y1=0.00551 ; dos flujos -0.00006 cota 0.00204 ; tres 0.00013 cota 0.00007

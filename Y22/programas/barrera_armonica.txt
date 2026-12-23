@@ -1,0 +1,21 @@
+mehler s=0.5  numerico 0.78077641  formula 0.78077641
+mehler s=1.0  numerico 0.61803399  formula 0.61803399
+mehler s=2.0  numerico 0.41421356  formula 0.41421356
+mehler s=3.4  numerico 0.27230829  formula 0.27230829
+n=1 alfa=[0 0 0]  dif. valores singulares 0.0e+00  E(F)-E(I)=0.000000  central
+n=1 alfa=[3.142 0.    0.   ]  dif. valores singulares 5.4e-17  E(F)-E(I)=0.000000  central
+n=1 alfa=[0.7 0.  0. ]  dif. valores singulares 2.1e-11  E(F)-E(I)=2.425479  no central
+n=1 alfa=[ 0.7  0.4 -1.1]  dif. valores singulares 1.1e-10  E(F)-E(I)=3.977610  no central
+n=1 alfa=[1.571 0.    0.   ]  dif. valores singulares 1.9e-11  E(F)-E(I)=3.525494  no central
+n=2 alfa=[0 0 0]  dif. valores singulares 1.3e-10  E(F)-E(I)=0.000000  central
+n=2 alfa=[1.571 0.    0.   ]  dif. valores singulares 1.2e-10  E(F)-E(I)=0.000000  central
+n=2 alfa=[0.7 0.  0. ]  dif. valores singulares 1.3e-10  E(F)-E(I)=2.055900  no central
+n=2 alfa=[ 0.7  0.4 -1.1]  dif. valores singulares 1.2e-10  E(F)-E(I)=2.905644  no central
+n=2 alfa=[0.785 0.    0.   ]  dif. valores singulares 1.2e-10  E(F)-E(I)=2.087978  no central
+n=1  E(F)-E(I) con |h|=0.75 y lo demas trivial: 2.48316
+n=2  E(F)-E(I) con |h|=0.75 y lo demas trivial: 1.35497
+n=3  E(F)-E(I) con |h|=0.75 y lo demas trivial: 0.84635
+n=4  E(F)-E(I) con |h|=0.75 y lo demas trivial: 0.60185
+n=6  E(F)-E(I) con |h|=0.75 y lo demas trivial: 0.38473
+minimo en el barrido (305 casos, |h|<=0.75, n<=6): 0.38473
+FIN_Y22

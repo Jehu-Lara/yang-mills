@@ -1,0 +1,5 @@
+n=4 nt=8 barridos=150 semilla=12
+beta=  0.50  plaqueta=0.1230  E[h]=-0.002  E[h^2]=0.2514 +- 0.0009  (+1.6 sigmas sobre 1/4)  cota de 1-r: 1.0073
+beta=  1.50  plaqueta=0.3620  E[h]=-0.007  E[h^2]=0.2502 +- 0.0012  (+0.1 sigmas sobre 1/4)  cota de 1-r: 0.9842
+beta=  2.30  plaqueta=0.6094  E[h]=+0.003  E[h^2]=0.2601 +- 0.0016  (+6.2 sigmas sobre 1/4)  cota de 1-r: 0.7678
+beta=  4.00  plaqueta=0.7993  E[h]=-0.014  E[h^2]=0.3899 +- 0.0043  (+32.2 sigmas sobre 1/4)  cota de 1-r: 0.2212

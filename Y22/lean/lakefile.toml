@@ -1,0 +1,13 @@
+name = "ym"
+defaultTargets = ["Ym", "Y22"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.27.0"
+
+[[lean_lib]]
+name = "Ym"
+
+[[lean_lib]]
+name = "Y22"

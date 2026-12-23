@@ -1,0 +1,4 @@
+Q8 lados=(2, 1, 1) beta=0.5: r=0.23404 E[h^2]=0.2686 suma3=0.8914 1-r=0.76596 cota=0.98281 S=8.9960<=12.2970 {'centro': True, 'dirichlet': True, 'tres': True, 'algebra': True, 'energia': True, 'autovalor': True, 'linea': True, 'medio': True}
+Q8 lados=(2, 1, 1) beta=1.5: r=0.93866 E[h^2]=0.2867 suma3=1.4504 1-r=0.06134 cota=0.80800 S=2.0570<=7.6995 {'centro': True, 'dirichlet': True, 'tres': True, 'algebra': True, 'energia': True, 'autovalor': True, 'linea': True, 'medio': True}
+Q8 lados=(2, 1, 1) beta=3.0: r=0.99985 E[h^2]=0.2504 suma3=1.5002 1-r=0.00015 cota=0.41181 S=0.4683<=4.3165 {'centro': True, 'dirichlet': True, 'tres': True, 'algebra': True, 'energia': True, 'autovalor': True, 'linea': True, 'medio': True}
+fallas: [] [9 s]

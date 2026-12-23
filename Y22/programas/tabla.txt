@@ -1,0 +1,15 @@
+r = 0.885 (la razon de F21)
+  n   beta0 lado par   beta0 general   formula cruda (caja_fija)
+  2   2.603e+04        4.341e+04       1.94e+10
+  4   1.139e+05        2.327e+05       1.50e+12
+  8   4.950e+05        1.767e+06       2.43e+14
+ 16   2.136e+06        2.109e+07       5.44e+16
+ 32   9.167e+06        3.310e+08       1.35e+19
+
+lado minimo que pide cota_par con r = 0.885
+beta=1e+03  n >= 0.44
+beta=1e+04  n >= 1.28
+beta=1e+05  n >= 3.76
+beta=1e+06  n >= 11.16
+beta=1e+08  n >= 100.26
+beta=1e+10  n >= 917.81

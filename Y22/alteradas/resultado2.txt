@@ -1,0 +1,27 @@
+ok11  k11             control sin cambio                            errores=0  como se esperaba
+ok12  LL_cota         control sin cambio                            errores=0  como se esperaba
+ok13  una_linea       control sin cambio                            errores=0  como se esperaba
+ok14  linea_J         control sin cambio                            errores=0  como se esperaba
+ok15  no_hueco_lineal control sin cambio                            errores=0  como se esperaba
+ok16  de_pot          control sin cambio                            errores=0  como se esperaba
+ok17  posi_impar      control sin cambio                            errores=0  como se esperaba
+ok18  lazo_impar      control sin cambio                            errores=0  como se esperaba
+ok19  lineal_impar    control sin cambio                            errores=0  como se esperaba
+ok20  criterio_lineal control sin cambio                            errores=0  como se esperaba
+ok21  lado_lineal     control sin cambio                            errores=0  como se esperaba
+m15  k11             ruido: 1/β -> 1/(2β)                          errores=1  como se esperaba
+m16  LL_cota         cota de P: 1/4 -> 1/8                         errores=3  como se esperaba
+m17  una_linea       nucleo: P -> P/2                              errores=1  como se esperaba
+m18  una_linea       los demas enlaces sin tipo positivo           errores=1  como se esperaba
+m19  linea_J         energia: n -> n-1 enlaces                     errores=1  como se esperaba
+m20  no_hueco_lineal cota: 1/2 -> 1/4                              errores=1  como se esperaba
+m21  no_hueco_lineal sin la cota inferior del lazo                 errores=1  como se esperaba
+m22  no_hueco_lineal cota: 4/β -> 3/β                              errores=1  como se esperaba
+m23  de_pot          forma lineal: 4 -> 2                          errores=2  como se esperaba
+m24  posi_impar      nucleo sin tipo positivo, largo impar         errores=1  como se esperaba
+m25  lazo_impar      lazo impar: 1/4 -> 1/3                        errores=1  como se esperaba
+m26  lineal_impar    lado impar: exponente n -> n-1                errores=1  como se esperaba
+m27  criterio_lineal criterio: 4 -> 3                              errores=1  como se esperaba
+m28  criterio_lineal criterio: tiempo 2^(j+1) -> 2^j               errores=1  como se esperaba
+m29  lado_lineal     lado minimo: 1/4 -> 1/3                       errores=1  como se esperaba
+errores fuera de las copias: 0 | no esperados: 0

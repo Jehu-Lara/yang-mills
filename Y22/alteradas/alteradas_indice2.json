@@ -1,0 +1,184 @@
+[
+[
+"ok11",
+"k11",
+"control sin cambio",
+7,
+33
+],
+[
+"ok12",
+"LL_cota",
+"control sin cambio",
+34,
+78
+],
+[
+"ok13",
+"una_linea",
+"control sin cambio",
+79,
+122
+],
+[
+"ok14",
+"linea_J",
+"control sin cambio",
+123,
+145
+],
+[
+"ok15",
+"no_hueco_lineal",
+"control sin cambio",
+146,
+174
+],
+[
+"ok16",
+"de_pot",
+"control sin cambio",
+175,
+189
+],
+[
+"ok17",
+"posi_impar",
+"control sin cambio",
+190,
+215
+],
+[
+"ok18",
+"lazo_impar",
+"control sin cambio",
+216,
+246
+],
+[
+"ok19",
+"lineal_impar",
+"control sin cambio",
+247,
+258
+],
+[
+"ok20",
+"criterio_lineal",
+"control sin cambio",
+259,
+285
+],
+[
+"ok21",
+"lado_lineal",
+"control sin cambio",
+286,
+294
+],
+[
+"m15",
+"k11",
+"ruido: 1/β -> 1/(2β)",
+295,
+321
+],
+[
+"m16",
+"LL_cota",
+"cota de P: 1/4 -> 1/8",
+322,
+366
+],
+[
+"m17",
+"una_linea",
+"nucleo: P -> P/2",
+367,
+410
+],
+[
+"m18",
+"una_linea",
+"los demas enlaces sin tipo positivo",
+411,
+454
+],
+[
+"m19",
+"linea_J",
+"energia: n -> n-1 enlaces",
+455,
+477
+],
+[
+"m20",
+"no_hueco_lineal",
+"cota: 1/2 -> 1/4",
+478,
+506
+],
+[
+"m21",
+"no_hueco_lineal",
+"sin la cota inferior del lazo",
+507,
+535
+],
+[
+"m22",
+"no_hueco_lineal",
+"cota: 4/β -> 3/β",
+536,
+564
+],
+[
+"m23",
+"de_pot",
+"forma lineal: 4 -> 2",
+565,
+579
+],
+[
+"m24",
+"posi_impar",
+"nucleo sin tipo positivo, largo impar",
+580,
+605
+],
+[
+"m25",
+"lazo_impar",
+"lazo impar: 1/4 -> 1/3",
+606,
+636
+],
+[
+"m26",
+"lineal_impar",
+"lado impar: exponente n -> n-1",
+637,
+648
+],
+[
+"m27",
+"criterio_lineal",
+"criterio: 4 -> 3",
+649,
+675
+],
+[
+"m28",
+"criterio_lineal",
+"criterio: tiempo 2^(j+1) -> 2^j",
+676,
+702
+],
+[
+"m29",
+"lado_lineal",
+"lado minimo: 1/4 -> 1/3",
+703,
+711
+]
+]

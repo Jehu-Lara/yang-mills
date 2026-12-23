@@ -1,0 +1,342 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Y22/Alteradas2.lean:299:117: error: unsolved goals
+β : ℝ
+hb : 0 < β
+x y : ℝ
+sb : √β ≠ 0
+i2 : Integrable (fun t => t ^ 2 * Real.exp (√β * (x + y) * t)) g1
+i0 : Integrable (fun t => Real.exp (√β * (x + y) * t)) g1
+i1 : Integrable (fun t => t * Real.exp (√β * (x + y) * t)) g1
+e :
+  (fun t => de β x t * de β y t * (ph β x t * ph β y t)) = fun t =>
+    Real.exp (-(β * (x ^ 2 + y ^ 2) / 2)) *
+      (1 / β * (t ^ 2 * Real.exp (√β * (x + y) * t)) + -(x + y) / √β * (t * Real.exp (√β * (x + y) * t)) +
+        x * y * Real.exp (√β * (x + y) * t))
+j2 : Integrable (fun x_1 => 1 / β * (x_1 ^ 2 * Real.exp (√β * (x + y) * x_1))) g1
+j1 : Integrable (fun x_1 => -(x + y) / √β * (x_1 * Real.exp (√β * (x + y) * x_1))) g1
+j0 : Integrable (fun x_1 => x * y * Real.exp (√β * (x + y) * x_1)) g1
+s1 :
+  ∫ (a : ℝ),
+      1 / β * (a ^ 2 * Real.exp (√β * (x + y) * a)) + -(x + y) / √β * (a * Real.exp (√β * (x + y) * a)) +
+        x * y * Real.exp (√β * (x + y) * a) ∂g1 =
+    ∫ (a : ℝ), 1 / β * (a ^ 2 * Real.exp (√β * (x + y) * a)) + -(x + y) / √β * (a * Real.exp (√β * (x + y) * a)) ∂g1 +
+      ∫ (a : ℝ), x * y * Real.exp (√β * (x + y) * a) ∂g1
+s2 :
+  ∫ (a : ℝ), 1 / β * (a ^ 2 * Real.exp (√β * (x + y) * a)) + -(x + y) / √β * (a * Real.exp (√β * (x + y) * a)) ∂g1 =
+    ∫ (a : ℝ), 1 / β * (a ^ 2 * Real.exp (√β * (x + y) * a)) ∂g1 +
+      ∫ (a : ℝ), -(x + y) / √β * (a * Real.exp (√β * (x + y) * a)) ∂g1
+q : (√β * (x + y)) ^ 2 = β * (x + y) ^ 2
+q2 :
+  -(x + y) / √β * (√β * (x + y) * Real.exp ((√β * (x + y)) ^ 2 / 2)) = -(x + y) ^ 2 * Real.exp ((√β * (x + y)) ^ 2 / 2)
+⊢ 2 + β * x * y * 2 = 1 + β * x * y * 2
+Y22/Alteradas2.lean:356:107: error: unsolved goals
+X : Type
+inst✝ : GC X
+β : ℝ
+hb : 0 < β
+z : X × X
+p : X → SU2
+l : List (X → SU2)
+ih : ∀ (A B : SU2), |LL β l true A true B z - sU (A * XL l z.2) * sU (B * XL l z.1)| ≤ Cn β l.length / 2
+A B : SU2
+e1 :
+  LL β (p :: l) true A true B z =
+    LL β l true (A * p z.2) true (B * p z.1) z + 1 / β * ∑ a, LL β l true (A * qq (some a)) true (B * qq (some a)) z
+e2 : ∑ a, sU (A * qq (some a) * XL l z.2) * sU (B * qq (some a) * XL l z.1) = sU ((XL l z.1 * B)⁻¹ * (XL l z.2 * A)⁻¹⁻¹)
+e3 : |sU ((XL l z.1 * B)⁻¹ * (XL l z.2 * A)⁻¹⁻¹)| ≤ 1
+e4 :
+  LL β (p :: l) true A true B z - sU (A * XL (p :: l) z.2) * sU (B * XL (p :: l) z.1) =
+    LL β l true (A * p z.2) true (B * p z.1) z - sU (A * p z.2 * XL l z.2) * sU (B * p z.1 * XL l z.1) +
+      1 / β *
+        (∑ a,
+            (LL β l true (A * qq (some a)) true (B * qq (some a)) z -
+              sU (A * qq (some a) * XL l z.2) * sU (B * qq (some a) * XL l z.1)) +
+          sU ((XL l z.1 * B)⁻¹ * (XL l z.2 * A)⁻¹⁻¹))
+⊢ 0 ≤ Cn β l.length
+Y22/Alteradas2.lean:361:52: error: Application type mismatch: The argument
+  ih ?m.720 ?m.721
+has type
+  |LL β l true ?m.720 true ?m.721 z - sU (?m.720 * XL l z.2) * sU (?m.721 * XL l z.1)| ≤ Cn β l.length / 2
+but is expected to have type
+  |LL β l true (A * p z.2) true (B * p z.1) z - sU (A * p z.2 * XL l z.2) * sU (B * p z.1 * XL l z.1)| ≤ Cn β l.length
+in the application
+  add_le_add (ih ?m.720 ?m.721)
+Y22/Alteradas2.lean:329:16: error: unsolved goals
+case cons.calc.step
+X : Type
+inst✝ : GC X
+β : ℝ
+hb : 0 < β
+z : X × X
+p : X → SU2
+l : List (X → SU2)
+ih : ∀ (A B : SU2), |LL β l true A true B z - sU (A * XL l z.2) * sU (B * XL l z.1)| ≤ Cn β l.length / 2
+A B : SU2
+e1 :
+  LL β (p :: l) true A true B z =
+    LL β l true (A * p z.2) true (B * p z.1) z + 1 / β * ∑ a, LL β l true (A * qq (some a)) true (B * qq (some a)) z
+e2 : ∑ a, sU (A * qq (some a) * XL l z.2) * sU (B * qq (some a) * XL l z.1) = sU ((XL l z.1 * B)⁻¹ * (XL l z.2 * A)⁻¹⁻¹)
+e3 : |sU ((XL l z.1 * B)⁻¹ * (XL l z.2 * A)⁻¹⁻¹)| ≤ 1
+e4 :
+  LL β (p :: l) true A true B z - sU (A * XL (p :: l) z.2) * sU (B * XL (p :: l) z.1) =
+    LL β l true (A * p z.2) true (B * p z.1) z - sU (A * p z.2 * XL l z.2) * sU (B * p z.1 * XL l z.1) +
+      1 / β *
+        (∑ a,
+            (LL β l true (A * qq (some a)) true (B * qq (some a)) z -
+              sU (A * qq (some a) * XL l z.2) * sU (B * qq (some a) * XL l z.1)) +
+          sU ((XL l z.1 * B)⁻¹ * (XL l z.2 * A)⁻¹⁻¹))
+s1 :
+  |∑ a,
+        (LL β l true (A * qq (some a)) true (B * qq (some a)) z -
+          sU (A * qq (some a) * XL l z.2) * sU (B * qq (some a) * XL l z.1))| ≤
+    4 * Cn β l.length
+b0 : 0 < 1 / β
+⊢ Cn β (p :: l).length ≤ Cn β (p :: l).length / 2
+Y22/Alteradas2.lean:409:2: error: linarith failed to find a contradiction
+case h
+X : Type
+inst✝ : GC X
+β : ℝ
+hb : 0 < β
+N : X × X → ℝ
+cN : Continuous N
+N0 : ∀ (z : X × X), 0 ≤ N z
+hN : ∀ (F : X → ℝ), Continuous F → 0 ≤ I fun z => F z.1 * F z.2 * N z
+l : List (X → SU2)
+hl : ∀ p ∈ l, Continuous p
+ψ : X → ℝ
+cψ : Continuous ψ
+ψ0 : ∀ (x : X), 0 ≤ ψ x
+cX : Continuous (XL l)
+cW : Continuous (WL β l)
+csx : Continuous fun y => sU (XL l y)
+k :
+  0 ≤
+    I fun z =>
+      ψ z.1 * ψ z.2 * (N z * WL β l z) *
+        (sU (XL l z.1) * sU (XL l z.2) - sU (XL l z.1) ^ 2 - sU (XL l z.2) ^ 2 + LL β l true 1 true 1 z)
+cM : Continuous fun z => ψ z.1 * ψ z.2 * (N z * WL β l z)
+cL : Continuous fun z => LL β l true ((fun x => 1) z) true ((fun x => 1) z) z
+s1 : Continuous fun z => sU (XL l z.1)
+s2 : Continuous fun z => sU (XL l z.2)
+cD : Continuous fun z => ψ z.1 * ψ z.2 * (N z * WL β l z) * (sU (XL l z.1) - sU (XL l z.2)) ^ 2
+e :
+  (fun z =>
+      ∑ k,
+        ∑ k',
+          ((if k = true then -ψ z.1 else ψ z.1 * sU (XL l z.1)) * if k' = true then -ψ z.2 else ψ z.2 * sU (XL l z.2)) *
+              (N z * WL β l z) *
+            LL β l (id k) 1 (id k') 1 z) =
+    fun z =>
+    ψ z.1 * ψ z.2 * (N z * WL β l z) *
+      (sU (XL l z.1) * sU (XL l z.2) - sU (XL l z.1) ^ 2 - sU (XL l z.2) ^ 2 + LL β l true 1 true 1 z)
+m :
+  (I fun z =>
+      ψ z.1 * ψ z.2 * (N z * WL β l z) *
+        (sU (XL l z.1) * sU (XL l z.2) - sU (XL l z.1) ^ 2 - sU (XL l z.2) ^ 2 + LL β l true 1 true 1 z)) ≤
+    (I fun y => Cn β l.length * (ψ y.1 * ψ y.2 * (N y * WL β l y))) -
+      I fun z => ψ z.1 * ψ z.2 * (N z * WL β l z) * (sU (XL l z.1) - sU (XL l z.2)) ^ 2
+a✝ :
+  (I fun x => Cn β l.length / 2 * (ψ x.1 * ψ x.2 * (N x * WL β l x))) <
+    I fun z => ψ z.1 * ψ z.2 * (N z * WL β l z) * (sU (XL l z.1) - sU (XL l z.2)) ^ 2
+⊢ False
+failed
+Y22/Alteradas2.lean:428:24: error: Application type mismatch: The argument
+  hN
+has type
+  ∀ (F : X → ℝ), Continuous F → -1 ≤ I fun z => F z.1 * F z.2 * N z
+but is expected to have type
+  ∀ (F : X → ℝ), Continuous F → 0 ≤ I fun z => F z.1 * F z.2 * N z
+in the application
+  lista hb cN hN
+Y22/Alteradas2.lean:475:15: error: Type mismatch
+  k
+has type
+  (I fun z => ψ z.1 * ψ z.2 * W (wb sU β) R z.1 z.2 * (sU (P R z.1 i v n) - sU (P R z.2 i v n)) ^ 2) ≤
+    Cn β n * I fun z => ψ z.1 * ψ z.2 * W (wb sU β) R z.1 z.2
+but is expected to have type
+  (I fun z => ψ z.1 * ψ z.2 * W (wb sU β) R z.1 z.2 * (sU (P R z.1 i v n) - sU (P R z.2 i v n)) ^ 2) ≤
+    Cn β (n - 1) * I fun z => ψ z.1 * ψ z.2 * W (wb sU β) R z.1 z.2
+Y22/Alteradas2.lean:504:18: error: linarith failed to find a contradiction
+case h
+d : ℕ
+R : Ret d
+β r l : ℝ
+φ : R.C SU2 → ℝ
+n : ℕ
+inst✝ : NeZero n
+i : Fin d
+c : R.V → ZMod n
+hc : Coord R i n c
+hR : Conm R
+pi : ∀ (v : R.V), (R.σ i)^[n] v = v
+h : Hue (KK R β) r l φ
+r0 : 0 ≤ r
+r1 : r < 1
+b0 : 0 < β
+v : R.V
+tam : 1 / 4 ≤ I fun x => sU (P R x i v n) ^ 2 * φ x ^ 2
+f : R.C SU2 → ℝ := fun x => sU (P R x i v n)
+cf : Continuous f
+inv : ∀ (g : R.V → SU2) (x : R.C SU2), f (act R g x) = f x
+med : (I fun x => f x * φ x ^ 2) = 0
+tamJ : l * (1 / 4) ≤ J R β φ fun p => f p.1 ^ 2
+a : 2 * (1 - r) * (l * (1 / 4)) ≤ 1 / 4 * ((1 + 4 / β) ^ n - 1) * l
+l0 : 0 < l
+a✝ : l * (1 / 4 * ((1 + 4 / β) ^ n - 1)) < l * (1 - r)
+⊢ False
+failed
+Y22/Alteradas2.lean:528:51: error: Application type mismatch: The argument
+  tam
+has type
+  0 ≤ I fun x => sU (P R x i v n) ^ 2 * φ x ^ 2
+but is expected to have type
+  1 / 4 ≤ I fun x => f x ^ 2 * φ x ^ 2
+in the application
+  mul_le_mul_of_nonneg_left tam
+Y22/Alteradas2.lean:562:18: error: linarith failed to find a contradiction
+case h
+d : ℕ
+R : Ret d
+β r l : ℝ
+φ : R.C SU2 → ℝ
+n : ℕ
+inst✝ : NeZero n
+i : Fin d
+c : R.V → ZMod n
+hc : Coord R i n c
+hR : Conm R
+pi : ∀ (v : R.V), (R.σ i)^[n] v = v
+h : Hue (KK R β) r l φ
+r0 : 0 ≤ r
+r1 : r < 1
+b0 : 0 < β
+v : R.V
+tam : 1 / 4 ≤ I fun x => sU (P R x i v n) ^ 2 * φ x ^ 2
+f : R.C SU2 → ℝ := fun x => sU (P R x i v n)
+cf : Continuous f
+inv : ∀ (g : R.V → SU2) (x : R.C SU2), f (act R g x) = f x
+med : (I fun x => f x * φ x ^ 2) = 0
+tamJ : l * (1 / 4) ≤ J R β φ fun p => f p.1 ^ 2
+a : 2 * (1 - r) * (l * (1 / 4)) ≤ 1 / 4 * ((1 + 4 / β) ^ n - 1) * l
+l0 : 0 < l
+a✝ : l * (1 / 2 * ((1 + 3 / β) ^ n - 1)) < l * (1 - r)
+⊢ False
+failed
+Y22/Alteradas2.lean:577:4: error: linarith failed to find a contradiction
+case pos.h
+β r : ℝ
+n : ℕ
+b0 : 0 < β
+r0 : 0 ≤ r
+h : 1 - r ≤ 1 / 2 * ((1 + 4 / β) ^ n - 1)
+c : 4 * ↑n / β < 1
+u0 : 0 ≤ 4 * ↑n / β
+a1 : (1 + 4 / β) ^ n ≤ Real.exp (4 * ↑n / β)
+a2 : |Real.exp (4 * ↑n / β) - 1 - 4 * ↑n / β| ≤ (4 * ↑n / β) ^ 2
+a3 : Real.exp (4 * ↑n / β) - 1 - 4 * ↑n / β ≤ (4 * ↑n / β) ^ 2
+a✝ : 2 * ↑n / β < 1 - r
+⊢ False
+failed
+Y22/Alteradas2.lean:578:19: error: linarith failed to find a contradiction
+case neg.h
+β r : ℝ
+n : ℕ
+b0 : 0 < β
+r0 : 0 ≤ r
+h : 1 - r ≤ 1 / 2 * ((1 + 4 / β) ^ n - 1)
+c : 1 ≤ 4 * ↑n / β
+a✝ : 2 * ↑n / β < 1 - r
+⊢ False
+failed
+Y22/Alteradas2.lean:587:22: error: Application type mismatch: The argument
+  g
+has type
+  True
+but is expected to have type
+  Gr (hat κ)
+in the application
+  Kh_gr h g
+Y22/Alteradas2.lean:634:20: error: linarith failed to find a contradiction
+case h
+d : ℕ
+R' : Ret d
+β r l : ℝ
+b0 : 0 ≤ β
+m : ℕ
+hR : Conm (Ret.cons (m + m + 1) R')
+φ : (Ret.cons (m + m + 1) R').C SU2 → ℝ
+h : Hue (KK (Ret.cons (m + m + 1) R') β) r l φ
+r0 : 0 ≤ r
+r1 : r < 1
+v : R'.V
+hw : Peso (wb sU β)
+cs : Continuous fun x => sU (P (Ret.cons (m + m + 1) R') x 0 (0, v) (m + m + 1)) ^ 2
+hφ : Continuous φ
+key : 0 ≤ (I fun x => sU (P (Ret.cons (m + m + 1) R') x 0 (0, v) (m + m + 1)) ^ 2 * φ x ^ 2) - 1 / 4 * 1
+e :
+  (fun x => (sU (P (Ret.cons (m + m + 1) R') x 0 (0, v) (m + m + 1)) ^ 2 - 1 / 4) * φ x ^ 2) = fun x =>
+    sU (P (Ret.cons (m + m + 1) R') x 0 (0, v) (m + m + 1)) ^ 2 * φ x ^ 2 - 1 / 4 * φ x ^ 2
+this : (I fun x => φ x ^ 2) = 1
+a✝ : (I fun x => sU (P (Ret.cons (m + m + 1) R') x 0 (0, v) (m + m + 1)) ^ 2 * φ x ^ 2) < 1 / 3
+⊢ False
+failed
+Y22/Alteradas2.lean:640:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Y22/Alteradas2.lean:670:21: error: Application type mismatch: The argument
+  h
+has type
+  1 - √r ≤ 4 * ↑m / β
+but is expected to have type
+  ?m.480 ≤ 3 * ↑m / β
+in the application
+  le_trans ?m.482 h
+Y22/Alteradas2.lean:700:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (1 - e) / 2 ^ (j + 1)
+in the target expression
+  (1 - e) / 2 ^ j ≤ 1 - √r
+
+j m : ℕ
+inst✝ : NeZero m
+e β : ℝ
+e0 : 0 ≤ e
+e1 : e < 1
+b0 : 0 < β
+hp : Z (wW β) (Toro (2 ^ (j + 1)) m m m) ^ 2 ≤ (1 + e) * Z (wW β) (Toro (2 ^ (j + 2)) m m m)
+J0 : 0 < 2 ^ j
+J1 : 1 ≤ 2 ^ j
+q1 : (1 - e) / 2 ^ j ≤ 1
+q0 : 0 < (1 - e) / 2 ^ j
+r : ℝ
+hr : r = 1 - (1 - e) / 2 ^ j
+r1 : r < 1
+r0 : 0 ≤ r
+her : e ≤ r ^ 2 ^ j
+sr0 : 0 ≤ √r
+sr1 : √r < 1
+h : 1 - √r ≤ 4 * ↑m / β
+s2 : √r ^ 2 = r
+this : (1 - e) / 2 ^ (j + 1) = (1 - r) / 2
+⊢ (1 - e) / 2 ^ j ≤ 1 - √r
+Y22/Alteradas2.lean:709:28: error: linarith failed to find a contradiction
+case h
+n : ℕ
+inst✝ : NeZero n
+β r : ℝ
+b0 : 0 < β
+r0 : 0 ≤ r
+r1 : r < 1
+h : HuecoT n β r
+a : (1 - r) * β ≤ 4 * ↑n
+a✝ : ↑n < (1 - r) * β / 3
+⊢ False
+failed
+"FIN_Y22"

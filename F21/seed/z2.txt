@@ -1,0 +1,12 @@
+lecturas_z2 0.4
+Z[tau]/Z entre 0.064210 y 1.000000
+lectura 1 frente a 2, 3 y 4: 7.4e-10 7.4e-10 7.4e-10
+control con torsiones cambiadas: 2.6e-03 (debe ser grande)
+W minima: 1.52e-03 (no negativa)
+Con t = 0.7 tambien coinciden (1.2e-10), pero el control no distingue: todas las Z con torsion valen casi cero.
+
+sectores_z2
+estados neutros 16384; con E=4: 24 plaquetas y 18 pares de rectas; con un flujo y E=2: 4 rectas
+u=0.1573 m=0  neutro 1.0085259 <= 1.0085442   un flujo 0.002516 <= 0.002728   dos 1e-05 <= 1.74e-05   tres 8.17e-08 <= 1.28e-07
+u=0.2000 m=0  neutro 1.0247715 <= 1.0250697   un flujo 0.006871 <= 0.00836   dos 7.61e-05 <= 0.000196   tres 1.75e-06 <= 3.73e-06
+BIEN: conteos y cotas (3 acoplamientos, 8 torsiones, 8 flujos: 192 comparaciones)

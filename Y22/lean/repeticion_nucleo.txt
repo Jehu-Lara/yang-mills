@@ -1,0 +1,15 @@
+Y22.Caja: 202 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Par: 107 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Criterio: 5 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Statement: 17 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Bridge: 24 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Controles: 18 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Gauss: 24 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Linea: 39 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Lista: 71 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Lineal: 24 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Tipo: 18 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Cadena: 25 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Impar: 12 declaraciones repetidas en el nucleo; no seguras 0
+Y22.Cierre: 4 declaraciones repetidas en el nucleo; no seguras 0
+Total: 590 declaraciones en 14 modulos; no seguras 0

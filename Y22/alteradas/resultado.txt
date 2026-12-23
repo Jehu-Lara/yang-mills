@@ -1,0 +1,25 @@
+ok01  tres            control sin cambio                            errores=0  como se esperaba
+ok02  dirichlet       control sin cambio                            errores=0  como se esperaba
+ok03  s_q1            control sin cambio                            errores=0  como se esperaba
+ok04  no_hueco        control sin cambio                            errores=0  como se esperaba
+ok05  zeta_pd         control sin cambio                            errores=0  como se esperaba
+ok06  posi            control sin cambio                            errores=0  como se esperaba
+ok07  lazo_grande     control sin cambio                            errores=0  como se esperaba
+ok08  no_hueco_lazo   control sin cambio                            errores=0  como se esperaba
+ok09  cota_par        control sin cambio                            errores=0  como se esperaba
+ok10  criterio_par    control sin cambio                            errores=0  como se esperaba
+m01  tres            tres lazos: 1/2 -> 1                          errores=1  como se esperaba
+m02  dirichlet       Dirichlet: 2 -> 3                             errores=1  como se esperaba
+m03  s_q1            el centro ya no cambia el signo               errores=1  como se esperaba
+m04  no_hueco        cota general: 6 -> 3                          errores=1  como se esperaba
+m05  no_hueco        cota general: n^4 -> n^2                      errores=1  como se esperaba
+m06  zeta_pd         tipo positivo: 1/4 -> 1/3                     errores=1  como se esperaba
+m07  posi            cadena de longitud impar                      errores=1  como se esperaba
+m08  lazo_grande     lazo: 1/4 -> 1/3                              errores=1  como se esperaba
+m09  no_hueco_lazo   lado par: 4 -> 3                              errores=1  como se esperaba
+m10  no_hueco_lazo   lado par: n^2 -> n                            errores=1  como se esperaba
+m11  no_hueco_lazo   sin la cota inferior del lazo                 errores=1  como se esperaba
+m12  cota_par        lado par: 24 -> 12 en el logaritmo            errores=1  como se esperaba
+m13  cota_par        lado par: 1/β -> 1/β^2                        errores=1  como se esperaba
+m14  criterio_par    criterio: tiempo 2^(j+1) -> 2^j               errores=1  como se esperaba
+errores fuera de las copias: 0 | no esperados: 0

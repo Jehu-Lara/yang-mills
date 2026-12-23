@@ -1,0 +1,13 @@
+L=  1  S_L=6.513038  S_L-ref=+0.281176  L^2*(S_L-ref)=0.2812
+L=  2  S_L=6.875408  S_L-ref=+0.643545  L^2*(S_L-ref)=2.5742
+L=  3  S_L=6.647014  S_L-ref=+0.415152  L^2*(S_L-ref)=3.7364
+L=  4  S_L=6.457845  S_L-ref=+0.225983  L^2*(S_L-ref)=3.6157
+L=  6  S_L=6.310718  S_L-ref=+0.078855  L^2*(S_L-ref)=2.8388
+L=  8  S_L=6.271044  S_L-ref=+0.039181  L^2*(S_L-ref)=2.5076
+L= 12  S_L=6.248029  S_L-ref=+0.016167  L^2*(S_L-ref)=2.3280
+L= 16  S_L=6.240754  S_L-ref=+0.008892  L^2*(S_L-ref)=2.2762
+L= 24  S_L=6.235754  S_L-ref=+0.003892  L^2*(S_L-ref)=2.2416
+L= 32  S_L=6.234040  S_L-ref=+0.002178  L^2*(S_L-ref)=2.2299
+extrapolado con 1/L^2: 6.231802   referencia: 6.231862   diferencia 6.0e-05
+pendiente de -ln(energia de prueba) contra raiz(beta), n=1: [np.float64(4.57), np.float64(5.01)] ; accion S_1 = 6.513
+FIN_Y22

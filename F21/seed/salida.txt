@@ -1,0 +1,10 @@
+rho(0.0193) <= 0.015178293 < 0.0193 e^(-0.24) = 0.015181918: True
+b=0.36  w0<=0.000067  rho<=0.000000  contrae
+b=0.50  w0<=0.001308  rho<=0.000056  contrae
+b=0.60  w0<=0.008618  rho<=0.002634  contrae
+b=0.64  w0<=0.018623  rho<=0.014003  contrae
+b=0.65  w0<=0.022709  rho<=0.022037  contrae
+b=0.66  w0<=0.027777  rho<=0.035502  NO contrae
+celdas 1280 cubren (0, 0.64]
+peor celda: extremo 0.6400  w0<=0.019261960  rho<=0.015110646
+TODAS las celdas con w0 < 0.0193, luego m >= 0.12: True

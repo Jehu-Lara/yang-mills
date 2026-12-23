@@ -1,0 +1,10 @@
+max de -log mu / N para beta>=1: 5.6701 (en beta=1e+07); limite 5.6701
+lado 1 E d^2/n^2 = 0.0000
+lado 2 E d^2/n^2 = 0.3750
+lado 3 E d^2/n^2 = 0.2469
+lado 4 E d^2/n^2 = 0.3125
+lado 5 E d^2/n^2 = 0.2752
+lado 6 E d^2/n^2 = 0.3009
+maximo hasta lado 40: 0.3750
+n*beta*cota <= 4.0278 (debe ser <= 5)
+FIN_Y22

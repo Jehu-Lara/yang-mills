@@ -1,0 +1,5 @@
+2T lados=(1, 1, 1) beta=0.3: r=0.08666 E[h^2]=0.2903 suma3=0.8506 1-r=0.91334 cota=0.91334 S=4.6534<=8.2876 {'centro': True, 'dirichlet': True, 'tres': True, 'algebra': True, 'energia': True, 'autovalor': True, 'linea': True, 'medio': True}
+2T lados=(1, 1, 1) beta=1.0: r=0.36586 E[h^2]=0.4013 suma3=1.1284 1-r=0.63414 cota=0.63419 S=3.1872<=5.2311 {'centro': True, 'dirichlet': True, 'tres': True, 'algebra': True, 'energia': True, 'autovalor': True, 'linea': True, 'medio': True}
+2T lados=(1, 1, 1) beta=2.0: r=0.71113 E[h^2]=0.5399 suma3=1.4851 1-r=0.28887 cota=0.29018 S=1.6174<=3.7747 {'centro': True, 'dirichlet': True, 'tres': True, 'algebra': True, 'energia': True, 'autovalor': True, 'linea': True, 'medio': True}
+2T lados=(1, 1, 1) beta=4.0: r=0.92961 E[h^2]=0.6790 suma3=1.8522 1-r=0.07039 cota=0.07286 S=0.5118<=2.3517 {'centro': True, 'dirichlet': True, 'tres': True, 'algebra': True, 'energia': True, 'autovalor': True, 'linea': True, 'medio': True}
+fallas: [] [0 s]
