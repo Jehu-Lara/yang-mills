@@ -11,7 +11,7 @@ Las partes marcadas **[Lean]** están demostradas en Lean 4.27.0 con Mathlib, si
 * S, T > 0, t_j = T·2^j, r_j = log[Q(S)·Q(S+2t_j)/Q(S+t_j)²] ≥ 0.
 * **(14)_q:** ∫₁^∞ t^{q−1} Q(t) dt < ∞.
 * **(15)_q con constante C:** Σ_{j=1}^n [r_j − q·j·log 2 − log(j+1)]₊/(j+2) ≤ C·log(n+2) para todo n ≥ 1.
-* **Brecha:** ν([0,M)) = 0 con algún M > 0.
+* **Brecha:** ν([0,M)) = 0 con algún M > 0. Es la brecha en el canal de ese campo, no la de toda la teoría. Para la densidad de energía T₀₀, PionGap enuncia que la brecha de la teoría está entre la mitad y el total de la del canal; no revisamos esa prueba.
 * **Umbral de orden a en M:** ν([0,M+x]) ≥ c·x^a para 0 < x ≤ 1, con c > 0.
 
 El objetivo de D21 era (15) con q = 10 para T₁₁ con el filtro de esfera, después de quitar la red y el volumen.
@@ -53,7 +53,7 @@ El orden exacto es fino: si ν([M,M+x]) ≍ x^a, (15)_q vale si y solo si q ≥ 
 
 *Demostración.* Para cada n, (15)_q con C fija es una condición cerrada sobre un número finito de tiempos. Si valiera a lo largo de una sucesión s → 0, pasaría a Q₀, y la parte 1 le daría una brecha. ∎
 
-**En Yang–Mills [papel, condicional].** Suponemos la [construcción pública de octubre](https://github.com/yang-mills-group/YM/commit/319ecd5274241200b27bb5b143a59133fd670ea6), en la que las correlaciones del tensor reescalado a distancia corta tienden a las de Maxwell libre (`FirstExtension.jets`; no la compilamos). Se reescalan juntos S, T, el radio del filtro y la función de prueba, por un factor s. Con el filtro, Maxwell da Q₀(t) ~ c·t^{−12}, que cumple (14)₁₀ y no tiene brecha. Por tanto **la mejor constante C(s) de (15)₁₀ tiende a infinito cuando s → 0.**
+**En Yang–Mills [papel, condicional].** Suponemos la [entrega pública de noviembre](https://github.com/yang-mills-group/OpenAI-YM-20261104) (`MaxwellLimit.mixed`, en `ShortDistance.lean`; no la compilamos), en la que las correlaciones del tensor multiplicado por r⁴ tienden a las de Maxwell libre, en toda fase, cuando r → 0. Con la de octubre (`FirstExtension.jets`) lo mismo sale solo en una sucesión de escalas y para el promedio de fases. Se reescalan juntos S, T, el radio del filtro y la función de prueba, por un factor s. Con el filtro, Maxwell da Q₀(t) ~ c·t^{−12}, que cumple (14)₁₀ y no tiene brecha. Por tanto **la mejor constante C(s) de (15)₁₀ tiende a infinito cuando s → 0.**
 
 *Consecuencia, con cuidado.* Ninguna **cota uniforme en la escala** puede ser cierta. En particular no lo es Q(2t) ≤ K·t^{10}·Q(t)² con K universal y a partir de un tiempo fijo en unidades de s. Eso no prohíbe usar constantes universales en la demostración: la escala tiene que aparecer en algún sitio, sea en la cota o en la distancia desde la que se prueba. Añadir filtros no lo arregla, porque sube a la vez q y el exponente de Maxwell (10 y 12, 12 y 14, 14 y 16).
 
@@ -69,9 +69,11 @@ Se compara la señal con la del límite libre a la misma distancia: y(t) = Q(t)/
 
 *Demostración.* K·y(2^i t₀) ≤ (K·y(t₀))^{2^i}, luego Q(2^i t₀) ≤ cte·e^{−2^i t₀ M}. Si hubiera masa por debajo de M−ε, la señal sería mayor. ∎
 
-**Por qué la barrera no la toca.** En el límite libre y ≡ 1, que cumple la desigualdad con K = 1 y nunca baja (`marginal`). Aquí no hace falta el filtro ni la función de prueba: sirve Q(t) = ⟨T₁₁(0)T₁₁(t)⟩ a separación t, con Q₀(t) = c₀·t^{−8}. El tensor tiene dimensión 4 en cualquier límite conforme, así que y(t) → 1 a distancia corta y, si la teoría fuera conforme a distancia larga, tendería a una constante positiva.
+**Por qué la barrera no la toca.** En el límite libre y ≡ 1, que cumple la desigualdad con K = 1 y nunca baja (`marginal`). Aquí no hace falta el filtro ni la función de prueba: sirve Q(t) = ⟨T₁₁(0)T₁₁(t)⟩ a separación t, con Q₀(t) = c₀·t^{−8}. El tensor tiene dimensión 4 en cualquier límite conforme, así que, con la misma entrega de noviembre, y(t) → 1 a distancia corta y, si la teoría fuera conforme a distancia larga, tendería a una constante positiva.
 
-**K es un número puro.** K = sup_t y(2t)/y(t)² no cambia al reescalar t. En Yang–Mills puro sería un solo número para cada grupo, mientras que la constante de (15)₁₀ crece sin límite.
+**K es un número puro.** K = sup_t y(2t)/y(t)² no cambia al reescalar t. Si la teoría es única y K es finita, sería un solo número para cada grupo simple, mientras que la constante de (15)₁₀ crece sin límite.
+
+**Antecedente que encontramos después de publicar.** La desigualdad al doblar el tiempo, C(2t) ≤ A·t^p·C(t)², como condición suficiente para la brecha está en las notas [PionGap](https://github.com/arivero/piongap) y [ym-gap](https://github.com/arivero/ym-gap), del 12 de diciembre de 2026. La caracterización exacta (parte 5) y la forma de media y varianza (parte 6) no están ahí, hasta donde leímos.
 
 ## 5. Qué pide exactamente [Lean: `K_exacta`, `una_escala_exacta`]
 
@@ -113,7 +115,7 @@ Sean ⟨E⟩_t y Var_t la media y la varianza de la energía con peso e^{−tE}d
 ## 7. Por qué acotar K o la varianza no es gratis
 
 * **Una masa sola da K = 1 [papel].** Para φ² en un campo escalar libre, y(t) = f(mt)² con f(x) = xK₁(x). La derivada de −log f es K₀/K₁, que es creciente, así que −log f es convexa y vale 0 en 0. Luego f(2x) ≤ f(x)².
-* **Las propiedades generales no acotan K [papel].** Un campo libre generalizado con dos masas m ≪ L y pesos w y 1−w cumple los axiomas, tiene brecha 2m fija y y(0⁺) = 1. Su K tiende a 1/w². Con masas repartidas de forma continua en [1,2] hay brecha y K = ∞. **Entonces (i) no puede salir solo de positividad, covariancia y comportamiento a distancia corta.** Tiene que usar la dinámica de Yang–Mills. Lo mismo le pasa a la varianza: con dos niveles y peso w, el máximo de t²·Var crece como log(1/w)²/4. Estos campos no tienen tensor de energía local; si tenerlo acota K, no lo sabemos.
+* **Las propiedades generales no acotan K [papel].** Un campo libre generalizado con dos masas m ≪ L y pesos w y 1−w cumple los axiomas, tiene brecha 2m fija y y(0⁺) = 1. Su K tiende a 1/w². Con masas repartidas de forma continua en [1,2] hay brecha y K = ∞. **Entonces (i) no puede salir solo de positividad, covariancia y comportamiento a distancia corta.** Tiene que usar la dinámica de Yang–Mills. Lo mismo le pasa a la varianza: con dos niveles y peso w, el máximo de t²·Var crece como log(1/w)²/4. Estos campos no tienen tensor de energía local, pero tenerlo tampoco acota K. Un campo libre de masa m y N campos libres de masa L ≫ m, sin acoplar, tienen un tensor canónico local y conservado, la brecha no cambia con N, y K tiende a N+1 cuando L/m → ∞. Una prueba tiene que usar que el grupo es simple, o que hay una sola escala.
 * **En Yang–Mills K > 1 [papel, perturbativo].** La correlación de corte a distancia corta es la libre por 1 − (20/9)·g²N/(4π)² + O(g⁴) ([Schröder y otros, ecuación 4.6](https://arxiv.org/abs/1109.6548)). Como g cambia despacio con la distancia, y(2t)/y(t)² ≈ 1 + (20/9)·g²N/(4π)² > 1. Bajar de 1 no basta: hay que bajar de 1/K por un factor finito. Ahí entra la escala Λ.
 
 ### Cuánto valdrían en SU(3) [estimación, no cota]
@@ -140,7 +142,7 @@ Los dos criterios se cumplirían a distancias de alrededor de 1 fm o menos. **Es
 | Propiedades generales (axiomas) | No bastan, por la parte 7 |
 | Partícula aislada en el borde (a = 3/2) | Daría (15) y también (i). Está demostrada en la red con acoplamiento fuerte (Schor 1983–84; O'Carroll y otros), no en el continuo |
 | Criterio de un tamaño en la red (F21, F8) | Da brecha en la red. No da el umbral, y no sobrevive al límite continuo por sí solo |
-| Acotar la varianza de la energía (parte 6) | Es lo que falta demostrar, dicho del modo más corto que encontramos. No conocemos ninguna cota superior de ese tipo para Yang–Mills en el continuo |
+| Acotar la varianza de la energía (parte 6) | Es lo que falta demostrar, dicho del modo más corto que encontramos, **pero pide más que la (15), no menos**: hay espectros que cumplen la (15) con t²·Var_t sin tope, y con la misma brecha no hay cota común a todos los observables. No conocemos ninguna cota superior de ese tipo para Yang–Mills en el continuo |
 | Cota de Y22 | Solo dice que la caja debe crecer con β |
 
 ## 9. Revisión
