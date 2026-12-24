@@ -1,0 +1,14 @@
+[ok] cut matrix is a density matrix: violations 0 of 60
+[ok] identity for the purity of one cut: violations 0 of 60
+[ok] purity bound with the gap term: violations 0 of 60
+[ok] purity bound without the gap term: altered version fails in 54 of 60
+[ok] removing one column, constant C: violations 0 of 60
+[ok] removing one column, C replaced by 1: altered version fails in 34 of 60
+[ok] Gibbs variational inequality: violations 0 of 180
+[ok] sum rule: cross terms vanish for separated supports: violations 0 of 24
+[ok] sum rule: cross terms for neighbouring sites: altered version fails in 24 of 24
+[ok] sum rule: final inequality: violations 0 of 24
+[ok] example with zero weights: Z = 2^t + 2^L: violations 0 of 9
+[ok] example with product chains: violations 0 of 8
+[ok] example in dimension 3: violations 0 of 8
+ALL CHECKS PASSED

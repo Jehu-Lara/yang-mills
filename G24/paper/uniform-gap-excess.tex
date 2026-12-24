@@ -1,0 +1,366 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A uniform transfer-matrix gap and the finite-size excess in lattice models with positive weights},pdfauthor={Reperta Laboratory, Jehu Lara}}
+\setlength{\emergencystretch}{2.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\title{A uniform transfer-matrix gap and the finite-size excess\\ in lattice models with positive weights}
+\author{Reperta Laboratory \and Jehu Lara}
+\date{24 December 2026\\[2pt]{\small Version 1.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Finite-box criteria of ``purity'' type turn one inequality between partition functions into a spectral gap that is uniform in the volume. We study the converse for classical nearest-neighbour models with finitely many states: does a uniform gap force such a criterion to hold in some box? The obstruction is the excess $E$, the finite-size correction to the logarithm of the top eigenvalue of the transfer matrix. Without positivity of the weights the answer is known to be negative. We prove that in two dimensions, for strictly positive and positive definite bond weights, a uniform gap forces $E\to0$, whatever the size of the gap. The proof bounds the entropy of a cut matrix from below by the gap in one direction and from above by the Gibbs variational principle in the other. We also prove that a uniform gap excludes a late crossover of the excess in a strip: if the excess is bounded, it cannot stay above half the gap up to a very large length and vanish afterwards. The two results together give a conditional statement in dimension $D\ge3$: if the gap is uniform on all slices and the excess is bounded on slices of polynomially comparable sides, then the excess tends to zero there and the finite-box criterion eventually holds. We do not know whether the boundedness assumption can be removed. Nothing here proves a gap for any model, and gauge theories are not treated.
+\end{abstract}
+
+\noindent{\small\textbf{MSC 2020:} 82B20, 47A75, 82B05.\quad \textbf{Keywords:} transfer matrix; spectral gap; finite-size corrections; residual entropy; Gibbs variational principle.}
+
+\medskip
+\noindent\fbox{\parbox{0.965\textwidth}{\small\textbf{How this was written and checked.} The statements, proofs and text were produced by an AI system (Claude, Anthropic) under the direction of the second author. \textbf{No human expert has checked the proofs}, and they are not formalized. A different AI model (GPT-6.3 Astra, OpenAI) read earlier write-ups, in Spanish, of the proofs of Theorems~\ref{main}, \ref{cross} and~\ref{high} and Corollary~\ref{cor}. It judged the statements valid and found errors of detail and gaps in the justification, which are corrected here. It has read neither this text nor the proof of Proposition~\ref{box}, which has been re-derived only by other sessions of the model that wrote it. None of this replaces a review by an expert.}}
+
+\section{Introduction}
+
+The proof of the Haldane gap announced by OpenAI \cite{openai} rests on a finite criterion: two inequalities between partition functions on one box imply a gap on all larger rings. Grover \cite{grover} extended the method to hypercubic lattices in every dimension. Is the criterion also necessary? Tasaki \cite[Section~D.1]{tasaki} raises this question for quantum chains and proves a converse under an extra condition on the finite-size ground energies; he does not derive the condition from the gap. In the setting of transfer matrices the paper \cite{rst} proves a converse under a quantitative ``third law'' and states as Conjecture~B that a uniform gap alone suffices.
+
+Without restrictions on the weights this is false. A two-dimensional model with weights $0$ and $1$ has a uniform gap $\log 2$ and an excess that equals $\log2$ on every ring \cite{syl,he}; see Example~\ref{rigid}. Both sources separate the case of strictly positive weights. This paper is about that case.
+
+\paragraph{Setting.} Let $w$ and $k$ be real symmetric $q\times q$ matrices such that
+\begin{equation}\tag{H1}
+ \text{all entries of $w$ and $k$ are $>0$, and $w$ and $k$ are positive definite.}
+\end{equation}
+On a ring of $L$ sites let $V_L=\prod_{i}w(x_i,x_{i+1})$, a diagonal matrix, $K=k^{\otimes L}$ and
+\[
+ T_L=K^{1/2}V_LK^{1/2}\ge0 ,\qquad \lambda_0(L)\ge\lambda_1(L)\ge\cdots\ge 0 .
+\]
+Then $Z(t,L)=\Tr T_L^t$ is the partition function on the $t\times L$ torus. The matrix $V_L^{1/2}KV_L^{1/2}$ has the same spectrum and positive entries, so $\lambda_0(L)$ is simple. Let $\Omega_L$ be a real unit eigenvector of $T_L$ for $\lambda_0(L)$. Reading the torus by columns, $Z(t,L)$ is the trace of the $L$-th power of a positive matrix. Hence $\log\lambda_0(L)=\lim_t t^{-1}\log Z(t,L)$ is convex in $L$, and $\lambda_0(jL)\le\lambda_0(L)^j$. With $f=\lim_L L^{-1}\log\lambda_0(L)$, the \emph{excess}
+\[
+ E(L)=\log\lambda_0(L)-fL
+\]
+is therefore nonnegative and nonincreasing. Let $E_\infty$ be its limit. In the column direction $E_\infty$ is a residual entropy per site; compare \cite{al}.
+
+\begin{theorem}\label{main}
+Assume \textup{(H1)}, and suppose there are $m>0$ and even $L\to\infty$ with $\lambda_1(L)\le e^{-m}\lambda_0(L)$. Then, along these $L$:
+\begin{enumerate}
+\item[(a)] the largest Schmidt coefficient $s_1$ of $\Omega_L$ between two half rings does not tend to $0$. If $E(\ell)-E_\infty\le m/2$, then $\liminf s_1^2\ge\frac14e^{-m-2c\ell}$ along those $L$ in the sequence, where
+\[ c=\log\frac{q\,k_{\max}^2w_{\max}^2}{k_{\min}w_{\min}}-f\ge0 ;\]
+\item[(b)] $E_\infty=0$, that is, $\lambda_0(L)e^{-fL}\to1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor}
+Assume in addition that $w=k$ and that the gap is at least $m$ on every even ring. Then $E(L)\le Ce^{-c'L}$ for some $C,c'>0$. There is an integer $j$ such that $Z(2t,jt)/Z(t,jt)^2\to1$ and $Z(t,2jt)/Z(t,jt)^2\to1$ as $t\to\infty$ through even integers.
+\end{corollary}
+
+So if $w=k$ satisfies (H1), a uniform gap implies that a criterion of the form ``both ratios exceed a fixed number smaller than $1$'' holds in some box. The proof uses $w=k$ only through $Z(t,L)=Z(L,t)$. The size of such a box is not bounded in terms of $m$ alone (Example~\ref{chains}, where $w\ne k$ but $Z$ is symmetric). Part (a) controls only the largest Schmidt coefficient, that is, the R\'enyi entropy of infinite order. It is weaker than an area law for the von Neumann entropy.
+
+The second result does not use the form of the weights. Let $a(t,L)$, $t,L\in\N$, be an array with
+\begin{equation}\label{array}
+ a(t,L)=a(L,t)=\sum_i\lambda_i(L)^t,\qquad \lambda_0(L)\ge\lambda_1(L)\ge\dots\ge0,\qquad \lambda_0(L)=e^{G(L)} .
+\end{equation}
+
+\begin{theorem}\label{cross}
+For every $m>0$ and $A\ge1$ there are $\kappa$ and $R_*$ with the following property. Let $a$ satisfy \eqref{array}, let $G$ be nonnegative and nonincreasing with $G\to0$, and let $R\ge2$ be an integer with $G(R)\le m/2<G(R-1)$. Suppose that for all integers $t,L\in[R/2,\kappa R]$
+\begin{equation}\label{hyp}
+ \lambda_1(L)\le e^{-m}\lambda_0(L),\qquad G(L)\le A,\qquad \log a(t,L)\le A(t+L).
+\end{equation}
+Then $R\le R_*$.
+\end{theorem}
+
+The number $R_*$ comes from a compactness argument and is not explicit. The assumption that $G$ is bounded cannot be dropped (Example~\ref{chains}).
+
+\paragraph{Higher dimension.} Let $D\ge3$, and put the same weight $w$, with (H1), on all bonds of $\Z^D$. For a box $n=(n_1,\dots,n_D)$ with periodic boundary conditions let $Z(n)$ be the partition function. For a slice $A$ of dimension $D-1$ let $T_A$ be the transfer matrix, $\lambda_i(A)$ its eigenvalues, $f=\lim|A|^{-1}\log\lambda_0(A)$ and $E(A)=\log\lambda_0(A)-f|A|\ge0$.
+
+\begin{theorem}\label{high}
+Let $D\ge3$. Suppose that
+\begin{enumerate}
+\item[(B)] $\lambda_1(A)\le e^{-m}\lambda_0(A)$ for some $m>0$ and all slices with sides $\ge s_0$;
+\item[(A)] for every $p$ there are $A_p$ and $n_p$ such that $E\le A_p$ on all slices with sides in $[n,n^p]$, $n\ge n_p$.
+\end{enumerate}
+Then for every $p$ the largest value of $E$ on slices with sides in $[n,n^p]$ tends to $0$ as $n\to\infty$.
+\end{theorem}
+
+\begin{proposition}\label{box}
+Under the assumptions of Theorem~\ref{high} there are $N\to\infty$ such that $\log Z(n)-f\,n_1\cdots n_D\to0$ uniformly over boxes with all sides in $[N,2N]$. In particular $Z(2N,N,\dots,N)/Z(N,\dots,N)^2\to1$ and $Z(2N,\dots,2N)/Z(N,\dots,N)^{2^D}\to1$ along these $N$.
+\end{proposition}
+
+Thus, for these models, if there is a uniform gap on all slices then either a finite-box criterion holds for some $N$, or the excess is unbounded on slices of polynomially comparable sides. We do not know whether the second case occurs. With weights $0$ and $1$ it does (Example~\ref{three}).
+
+\section{A sum rule}
+
+Fix $L$, write $T=T_L/\lambda_0(L)$, $\Omega=\Omega_L$ and $\langle b\rangle=\ip{\Omega}{b\Omega}$. A matrix on $(\mathbb C^q)^{\otimes L}$ is supported on a set of sites if it acts as the identity on the others. Since $K$ is a product over sites and $V_L$ is a product over bonds, for $b$ supported on an interval, $TbT^{-1}$ and $T^{-1}bT$ are supported on the interval enlarged by one site on each side, and their norms are bounded independently of $L$.
+
+\begin{lemma}\label{sum}
+Suppose $\lambda_1(L)\le e^{-m}\lambda_0(L)$. Let $b_1,\dots,b_J$ be real matrices, all symmetric or all antisymmetric, supported on intervals such that, for $i\ne j$, the support of $b_i$ enlarged by one site on each side does not meet the support of $b_j$. Then
+\[
+ \Bigl\lVert\sum_j(b_j-\langle b_j\rangle)\Omega\Bigr\rVert^2\le\frac1{2\sinh m}\sum_j\norm{b_j}\,\norm{T^{-1}b_jT} .
+\]
+\end{lemma}
+\begin{proof}
+Let $b,b'$ be two of the matrices and $b^{\mathsf T}=sb$, $b'^{\mathsf T}=sb'$ with $s=\pm1$. All matrices and $\Omega$ are real and $T\Omega=\Omega$, so
+\begin{align*}
+ \ip{b\Omega}{T^{-1}b'\Omega}&=s\ip{\Omega}{TbT^{-1}b'\Omega}=s\langle (TbT^{-1})\,b'\rangle,\\
+ \ip{b\Omega}{Tb'\Omega}&=\ip{b'\Omega}{Tb\Omega}=s\langle b'\,(TbT^{-1})\rangle .
+\end{align*}
+The two are equal because $TbT^{-1}$ and $b'$ have disjoint supports. Hence $\ip{b\Omega}{(T^{-1}-T)b'\Omega}=0$. On $\Omega^\perp$ we have $T\le e^{-m}$ and so $T^{-1}-T\ge2\sinh m$, while $(T^{-1}-T)\Omega=0$. Therefore the left side, multiplied by $2\sinh m$, is at most $\sum_j\ip{b_j\Omega}{(T^{-1}-T)b_j\Omega}\le\sum_j\ip{b_j\Omega}{T^{-1}b_jT\Omega}$.
+\end{proof}
+
+\section{Cutting a ring}\label{cut}
+
+\paragraph{One cut.} Fix $n\ge1$ consecutive rows of the $t\times L$ torus, and consider in these rows the bond between sites $L$ and $1$. Write $w=w^{1/2}w^{1/2}$ there and leave the $n$ intermediate indices open. Dividing by $Z(t,L)$ and letting $t\to\infty$ gives a $q^n\times q^n$ matrix $\sigma_n(L)$ with trace $1$. In the column direction it is a limit of partial traces of $S^L/\Tr S^L$ with $S\ge0$, so it is a density matrix. For a matrix $X$ on $(\mathbb C^q)^{\otimes n}$, $\Tr\sigma_n(L)X$ is the value obtained by inserting $X$ between the two factors.
+
+Gluing two copies crosswise turns two rings of $L$ sites into one ring of $2L$ sites in these $n$ rows:
+\begin{equation}\label{purity}
+ \Tr\sigma_n(L)^2=\frac{\ip{\Omega_L\otimes\Omega_L}{T_{2L}^{\,n}\,\Omega_L\otimes\Omega_L}}{\lambda_0(L)^{2n}}\le e^{-n(2E(L)-E(2L))} .
+\end{equation}
+
+\paragraph{Two cuts.} For even $L$ cut in the same rows also the bond between $L/2$ and $L/2+1$. This gives a matrix $\mathcal D_n(L)$ on two copies of $(\mathbb C^q)^{\otimes n}$, with trace $1$. (It need not be positive; its partial transpose is. Only its entries and $\Tr\mathcal D_n^2$ are used.) Let $F$ exchange one half ring between two copies of the system, and let $\rho$ be the reduced density matrix of $\Omega_L$ on a half ring. Since $T_L/\lambda_0(L)\ge|\Omega_L\rangle\langle\Omega_L|$,
+\begin{equation}\label{twocuts}
+ \Tr\mathcal D_n(L)^2=\Bigl\langle F(\Omega_L\otimes\Omega_L),\ \Bigl(\frac{T_L\otimes T_L}{\lambda_0(L)^2}\Bigr)^{n}F(\Omega_L\otimes\Omega_L)\Bigr\rangle\ge(\Tr\rho^2)^2 .
+\end{equation}
+
+\begin{lemma}\label{decouple}
+Assume the gap condition of Theorem~\ref{main}. For fixed $n$, $\mathcal D_n(L)-\sigma_n(L)\otimes\sigma_n(L)\to0$ entrywise along the sequence of $L$.
+\end{lemma}
+\begin{proof}
+Inserting a matrix unit $|a\rangle\langle b|$ in the cut bond of one row multiplies $V_L$ by the function $r=w^{1/2}(x_L,a)w^{1/2}(b,x_1)/w(x_L,x_1)$. It replaces $T_L$ by $OT_L$ with $O=K^{1/2}rK^{-1/2}$, supported on two sites. With $\alpha(b)=TbT^{-1}$, inserting $X=\bigotimes_{i\le n}|a_i\rangle\langle b_i|$ in $n$ rows gives the value $\langle O_1\,\alpha(O_2)\cdots\alpha^{n-1}(O_n)\rangle$. So $\Tr\sigma_n(L)X=\langle b_X\rangle$ for a real matrix $b_X$ supported on $2n$ sites, with norm bounded independently of $L$. For insertions $X$ at the bond $0$ and $Y$ at a bond at distance $j$, with $2n<j<L-2n$, the operators of the two places commute in every row, $\alpha$ is multiplicative, and the value is $\langle b^{(0)}_Xb^{(j)}_Y\rangle$, where $b^{(j)}_Y$ is the translate of $b_Y$.
+
+Let $X$ be a real matrix with $\Tr\sigma_n(L)X=0$, and let $g(j)$ be the value of $X^{\mathsf T}$ at bond $0$ and $X$ at bond $j$. In the column direction $g(j)$ is a limit of
+\[
+ \frac{\Tr S^{L-j}\widehat X^{*}S^{j}\widehat X}{\Tr S^L}=\frac{\sum_{\mu,\nu}\mu^{L-j}\nu^{j}|\widehat X_{\mu\nu}|^2}{\sum_\mu\mu^L},
+\]
+where $S\ge0$ has eigenvalues $\mu,\nu$ and $\widehat X$ is $X$ acting on the $n$ rows. So $g$ is nonnegative and convex, and $g(L/2)$ is at most the average of $g$ over any window symmetric about $L/2$. Take the window $W=\{j:2n<j<L-2n\}$. Then
+\[
+ g(L/2)\le\norm{b_{X^{\mathsf T}}}\ \Bigl\lVert\frac1{|W|}\sum_{j\in W}b^{(j)}_X\Omega\Bigr\rVert .
+\]
+Split $b_X$ into its symmetric and antisymmetric parts and $W$ into its $2n+1$ residue classes modulo $2n+1$. Lemma~\ref{sum} bounds the right side by $C(n)L^{-1/2}$, with $C(n)$ independent of $L$ and of $X$ in a bounded set.
+
+Finally $(X,Y)\mapsto\lim\Tr S^{L/2}\widehat X^{*}S^{L/2}\widehat Y/\Tr S^L$ is a nonnegative form. By Cauchy--Schwarz the value of $X^{\mathsf T}$ at $0$ and $Y$ at $L/2$ tends to $0$ if both have mean zero. Replacing $X$ by $X-\Tr\sigma_n(L)X$ gives the claim for all pairs of matrix units.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+
+\subsection{An upper bound for the entropy}
+Let $D_n=\prod_{i<n}k(x_i,x_{i+1})$, diagonal on $(\mathbb C^q)^{\otimes n}$, and
+\[
+ S_n=(w^{1/2})^{\otimes n}D_n(w^{1/2})^{\otimes n}>0 .
+\]
+This is the column transfer matrix for $n$ rows with free ends, and $\lim_n n^{-1}\log\Tr S_n^\ell=\log\lambda_0(\ell)=f\ell+E(\ell)$.
+
+\begin{lemma}\label{remove}
+$\displaystyle\Tr\bigl(\sigma_n(L)S_n^{-1}\bigr)\le C\Bigl(\frac{\lambda_0(L-1)}{\lambda_0(L)}\Bigr)^{n+1}$ with $C=q\,k_{\max}^2w_{\max}^2/w_{\min}$, for $L\ge3$.
+\end{lemma}
+\begin{proof}
+The unit vector $\Omega'=\lambda_0(L)^{-1/2}V_L^{1/2}K^{1/2}\Omega_L$ is the top eigenvector of $V_L^{1/2}KV_L^{1/2}$, up to a sign, so we may take $\Omega'>0$, and $K^{1/2}\Omega_L=\lambda_0(L)^{-1/2}KV_L^{1/2}\Omega'$. (The vector $\Omega_L$ itself may have entries of both signs.)
+
+Since $S_n^{-1}=(w^{-1/2})^{\otimes n}D_n^{-1}(w^{-1/2})^{\otimes n}$, its insertion cancels the two factors $w^{1/2}$ of the cut bond, identifies the sites $L$ and $1$ in the $n$ rows, and cancels one of the two copies of the vertical weights inside the identified column. What remains in the $n$ rows is a ring of $L-1$ sites. Let $\phi=K^{1/2}\Omega_L$, the vector that carries everything above, or everything below, the $n$ rows. The result is
+\[
+ \lambda_0(L)^{-n}\,\ip{\tilde\phi}{V_{L-1}(k^{\otimes(L-1)}V_{L-1})^{n-1}\tilde\phi},\qquad
+ \tilde\phi(y_1,\dots,y_{L-1})=\phi(y_1,\dots,y_{L-1},y_1).
+\]
+All terms are nonnegative. In $\phi=\lambda_0(L)^{-1/2}KV_L^{1/2}\Omega'$ bound the vertical bond at site $L$ by $k_{\max}$, use $V_L\le(w_{\max}^2/w_{\min})V_{L-1}$ and sum over $x_L$:
+\[
+ \tilde\phi\le\lambda_0(L)^{-1/2}k_{\max}\Bigl(\frac{w_{\max}^2}{w_{\min}}\Bigr)^{1/2}k^{\otimes(L-1)}V_{L-1}^{1/2}\psi,\qquad \psi=\sum_{x_L}\Omega',\quad\norm\psi^2\le q .
+\]
+Inserting this, the scalar product becomes a multiple of $\ip{\psi}{(V_{L-1}^{1/2}k^{\otimes(L-1)}V_{L-1}^{1/2})^{n+1}\psi}\le q\,\lambda_0(L-1)^{n+1}$.
+\end{proof}
+
+Put $\eta_L=E(L-1)-E(L)\to0$, so that $\lambda_0(L-1)/\lambda_0(L)=e^{-f+\eta_L}$. By Jensen's inequality for the spectral measure of $S_n$,
+\begin{equation}\label{jensen}
+ \Tr\sigma_n(L)\log S_n\ge-\log\Tr\sigma_n(L)S_n^{-1}\ge(n+1)(f-\eta_L)-\log C .
+\end{equation}
+
+\begin{lemma}\label{gibbs}
+With $S(\sigma)=-\Tr\sigma\log\sigma$ and $c$ as in Theorem~\ref{main}, for all $n,\ell\ge1$,
+\[
+ S(\sigma_n(L))\le nE(\ell)+c\,\ell+(n+1)\ell\,\eta_L .
+\]
+\end{lemma}
+\begin{proof}
+Let $N=Bn$ and $\varphi=\sigma_n(L)^{\otimes B}$. Since $D_N\ge k_{\min}^{B-1}D_n^{\otimes B}$, also $S_N\ge k_{\min}^{B-1}S_n^{\otimes B}$, and the logarithm is operator monotone. So $\Tr\varphi\log S_N\ge(B-1)\log k_{\min}+B\Tr\sigma_n(L)\log S_n$. The Gibbs variational principle gives
+\[
+ B\,S(\sigma_n(L))+\ell\,\Tr\varphi\log S_N\le\log\Tr S_N^\ell .
+\]
+Divide by $B$, let $B\to\infty$ and use \eqref{jensen}. The terms $nf\ell$ cancel.
+\end{proof}
+
+We have $c\ge0$ because $\lambda_0(L)\le(q\,k_{\max}w_{\max})^L$, so $f\le\log(q\,k_{\max}w_{\max})$.
+
+\subsection{Part (a)}
+Let $2L$ be in the sequence, and $o_L=|\ip{\Omega_L\otimes\Omega_L}{\Omega_{2L}}|$. Separate the top eigenvector of $T_{2L}$ in \eqref{purity}:
+\[
+ \Tr\sigma_n(L)^2\le e^{-n(2E(L)-E(2L))}\bigl(o_L^2+e^{-mn}\bigr).
+\]
+Also $\Tr\sigma^2\ge e^{-S(\sigma)}$ for every density matrix. With Lemma~\ref{gibbs}, and $2E(L)-E(2L)\to E_\infty$ as $L\to\infty$,
+\[
+ \liminf_L o_L^2\ge e^{-n(E(\ell)-E_\infty)-c\ell}-e^{-mn}.
+\]
+Choose $\ell$ with $E(\ell)-E_\infty\le m/2$, and then the least $n\ge1$ with $mn/2\ge c\ell+\log2$. The right side is at least $e^{-mn}$. If $n>1$, then $mn\le m+2c\ell+2\log2$. If $n=1$ this holds too. So $\liminf o_L^2\ge\frac14e^{-m-2c\ell}$. The vector $\Omega_L\otimes\Omega_L$ is a unit product vector for the two halves of the ring $2L$, so $s_1(\Omega_{2L})\ge o_L$. \qed
+
+\subsection{Part (b)}
+By \eqref{twocuts}, Lemma~\ref{decouple} and \eqref{purity}, for every fixed $n$,
+\[
+ \limsup_L(\Tr\rho^2)^2\le\limsup_L\bigl(\Tr\sigma_n(L)^2\bigr)^2\le e^{-2nE_\infty}
+\]
+along the sequence. If $E_\infty>0$, then $\Tr\rho^2\to0$. But $\Tr\rho^2\ge s_1^4$, which stays away from $0$ by (a). \qed
+
+\subsection{Proof of Corollary \ref{cor}}
+Let $\eps(t;L)=\sum_{i\ge1}(\lambda_i(L)/\lambda_0(L))^t$. Since $Z(t,L)=Z(L,t)$,
+\begin{equation}\label{star}
+ tE(L)+\log(1+\eps(t;L))=LE(t)+\log(1+\eps(L;t)).
+\end{equation}
+Let $j$ be even with $jm>2\log q$, let $t$ be even, $L=jt$, and let $s=2\lfloor t/4\rfloor$. The gap gives $\eps(jt;s)\le q^{s}e^{-mjt}$ and $\eps(jt;t)\le q^te^{-mjt}$, both exponentially small. By \eqref{star} at $(s,jt)$, $\log\eps(s;jt)\le jtE(s)+o(1)=o(t)$, since $E\to0$ by Theorem~\ref{main}. Hence $\eps(t;jt)\le e^{-m(t-s)}\eps(s;jt)\le e^{-mt/2+o(t)}$. By \eqref{star} at $(t,jt)$ and $E(jt)\le E(t)$ we get $(j-1)tE(t)\le\log(1+\eps(t;jt))$, so $E$ decays exponentially.
+
+For the ratios, $\log Z(t,L)=ftL+tE(L)+\log(1+\eps(t;L))=ftL+LE(t)+\log(1+\eps(L;t))$. The first form gives $\log[Z(2t,jt)/Z(t,jt)^2]=\log(1+\eps(2t;jt))-2\log(1+\eps(t;jt))\to0$. The second gives $\log[Z(t,2jt)/Z(t,jt)^2]=\log(1+\eps(2jt;t))-2\log(1+\eps(jt;t))\to0$. \qed
+
+\section{Proof of Theorem \ref{cross}}
+
+Convexity of $G$ is used throughout: $a(t,L)=\sum_i\lambda_i(t)^L$ is log-convex in $L$, and $G(L)=\lim_tt^{-1}\log a(t,L)$. Put $C=2+\lceil 2A/m\rceil$ and $\kappa=2^{4C+4}C$. Suppose the theorem fails. Then for fixed $m,A$ there are arrays $a$ with $R\to\infty$ that satisfy the hypotheses. All limits below are along such a sequence.
+
+\paragraph{Step 1: once below $m/2$, the excess drops.} Let $t\ge R$, $t/2\le s<t$ and $tG(t)>1$, and let $L=Ct$, all within the range of \eqref{hyp}. Then
+\begin{equation}\label{drop}
+ G(s)-G(t)\ge\frac{\frac m2(t-s)-\log4}{Ct} .
+\end{equation}
+Indeed $a(s,L)=\sum_i\lambda_i(s)^L\le e^{LG(s)}+\lambda_1(s)^{L-s}a(s,s)\le e^{LG(s)}\bigl(1+e^{-m(L-s)+2As}\bigr)\le2e^{LG(s)}$, since $G(s)\ge0$ and $L-s\ge(1+2A/m)s$. Next,
+\[
+ e^{LG(t)}\le a(t,L)\le e^{tG(L)}+\lambda_1(L)^{t-s}a(s,L)\le e^{tG(L)}+2e^{-\frac m2(t-s)}e^{LG(s)},
+\]
+because $G(L)\le m/2$. The first term on the right is at most half of the left side, since $LG(t)-tG(L)\ge(C-1)tG(t)>\log2$. This gives \eqref{drop}.
+
+With $s=t/2$ and $t\ge(8\log4)/m$, $G$ falls by at least $m/(8C)$ each time $t$ doubles. Starting from $G(R)\le m/2$, there is therefore a first integer $T\ge R$ with $TG(T)\le1$, and $T\le2^{4C+1}R$. By convexity and $G\le A$, $G(R)\ge m/2-4A/R$ for $R\ge 8$. So $RG(R)>1$ and $T>R$ for large $R$.
+
+\paragraph{Step 2: rescaling near $T$.} Let $g_T(j)=TG(T+j)$ for $j\in\Z$. It is convex, nonincreasing and nonnegative, with $g_T(j)\le1$ for $j\ge0$. By \eqref{drop} with $t=T-1$ and by convexity, for $0\le j\le T/4$ and large $T$,
+\[
+ g_T(-1-j)\ge\frac1C\Bigl(\frac m2j-\log4\Bigr),\qquad g_T(-j)\le1+4Aj .
+\]
+Pass to a subsequence with $g_T(j)\to g(j)$ for every $j\in\Z$. The limit satisfies the same bounds. In particular $g$ is unbounded on the left and bounded on the right.
+
+\paragraph{Step 3: powers of $e^{g}$ are moment sequences.} Let $C_2=1+3A/m$, $\tau\in[C_2,2C_2]$ and $t=\lceil\tau T\rceil$. Fix $j$. Then $G(T+j)\to0$, and with $s=\lceil T/2\rceil$ the gap on the side $T+j$ gives
+\[
+ 0\le a(t,T+j)-e^{tG(T+j)}\le e^{(G(T+j)-m)(t-s)}a(s,T+j)\le e^{-\frac m2(\tau-\frac12)T+\frac32AT+O(1)}\to0,
+\]
+as the exponent is at most $-\frac m4T+O(1)$. So $a(t,T+j)\to e^{\tau g(j)}$. On the other hand $a(t,T+j)=\int x^j\,d\nu_T(x)$ with $\nu_T=\sum_i\lambda_i(t)^T\delta_{\lambda_i(t)}$, over $\lambda_i(t)>0$, and $\lambda_i(t)\le e^{G(T)}\le e^{1/T}$. The moments with $j<0$ stay bounded, so no mass escapes to $0$, and the bound for the moment $j-1$ makes $x^j$ uniformly integrable. A subsequence of $\nu_T$ converges weakly to a measure $\mu_\tau$ on $(0,1]$ with
+\begin{equation}\label{moments}
+ \int x^j\,d\mu_\tau(x)=e^{\tau g(j)}\qquad(j\in\Z).
+\end{equation}
+Since $g(-j)\le1+4Aj$, the support of $\mu_\tau$ lies in $[e^{-4A\tau},1]$.
+
+\paragraph{Step 4: $g$ is affine.} Let $\Phi_\tau(\zeta)=\int x^\zeta\,d\mu_\tau(x)$, an entire function of exponential type. Let $k\ge1$ and $\tau'=\frac{k+1}kC_2$. Then $\Phi_{\tau'}^{\,k}$ and $\Phi_{C_2}^{\,k+1}$ are the transforms of two compactly supported measures on $(0,1]$, multiplicative convolution powers of $\mu_{\tau'}$ and $\mu_{C_2}$, whose moments of all orders $j\ge0$ agree by \eqref{moments}. So the measures agree, and $\Phi_{\tau'}^{\,k}=\Phi_{C_2}^{\,k+1}$ on the whole plane. If $\Phi_{C_2}$ had a zero of order $r\ge1$, then $k$ would divide $(k+1)r$ and hence $r$. As $k$ is arbitrary, this is impossible. An entire function of exponential type without zeros is $e^{\alpha\zeta+\beta}$ by Hadamard's theorem. Hence $g$ is affine on $\Z$. Being bounded on the right and nonincreasing, it is constant, which contradicts Step 2. The sides used lie in $[R/2,\kappa R]$ for large $R$. \qed
+
+\section{Proofs in dimension \texorpdfstring{$D\ge3$}{D >= 3}}
+
+For a box $n$ let $\psi(n)=\log Z(n)-f\,n_1\cdots n_D$. If $A$ is the slice obtained by deleting the side $n_i$, then
+\begin{equation}\label{psi}
+ \psi(n)=n_iE(A)+\log(1+\eps(n_i;A)),\qquad \eps(t;A)=\sum_{i\ge1}(\lambda_i(A)/\lambda_0(A))^t .
+\end{equation}
+So $\psi\ge0$, and $\psi(n)-n_iE(A)$ is nonincreasing in $n_i$. If $A$ has sides $\ge s_0$, then, since $T_A$ has $q^{|A|}$ eigenvalues,
+\begin{equation}\label{count}
+ \eps(t;A)\le q^{|A|}e^{-mt},\qquad \eps(t;A)\le e^{-m(t-s)}\eps(s;A)\le e^{-m(t-s)+\psi(s,A)}\quad(s\le t).
+\end{equation}
+
+\subsection{Proof of Theorem \ref{high}}
+Fix $p\ge1$. It is enough to prove $\limsup\,\max E\le m'/2$ for each $m'\in(0,m]$, since the hypotheses hold with $m'$ in place of $m$. Write $m$ for $m'$.
+
+Let $B$ be a section, a box of dimension $D-2$ with sides in $[b,b^p]$, and let $\beta$ be its largest side. Consider the slices $L\times B$, and put $f_B=\lim_LL^{-1}\log\lambda_0(L\times B)$, $e(B)=f_B-f|B|\ge0$ and $G_B(L)=\log\lambda_0(L\times B)-f_BL$. Then
+\begin{equation}\label{split}
+ E(L\times B)=L\,e(B)+G_B(L).
+\end{equation}
+
+\emph{Strips.} We have $G_B(L)\to0$ as $L\to\infty$ for each fixed $B$ with sides $\ge s_0$. Indeed the slice $L\times B$ is a ring of $L$ sites with $q^{|B|}$ states each. The bonds inside the section give a factor $u(x)>0$ at each site, which we absorb in the horizontal weight $u(x)^{1/2}\prod_bw(x_b,y_b)u(y)^{1/2}$. This and $w^{\otimes B}$ satisfy (H1), and Theorem~\ref{main} applies.
+
+\emph{A bound for the traces.} Let $a_B(t,L)=Z(t,L,B)e^{-f_BtL}$, an array of the form \eqref{array} with $G=G_B$, and let $R\ge\beta$ be the first integer $\ge\beta$ with $G_B(R)\le m/2$. We claim that, if $R>\beta$, there is $A'$, which depends on $D$, $p$, $q$, $m$ and the constants in (A) only, such that for each $\kappa$ and all $b\ge b_0(\kappa)$ the bounds \eqref{hyp} hold for $t,L\in[R/2,\kappa R]$, with $A'$ in place of $A$. Let $\theta=m/\log q$.
+
+\emph{Case 1: $R\ge K'\beta|B|$, with $K'=4+4/\theta$.} Let $s=\min(t,\lfloor\theta L/|B|\rfloor)$. Then $s\ge\beta$, and \eqref{count} for the slice $s\times B$ gives $a_B(s,L)\le2e^{LG_B(s)}\le2e^{LG_B(\beta)}$. By \eqref{split} and (A), $G_B(\beta)\le E(\beta\times B)\le A_p$. Since $\log a_B(t,L)-tG_B(L)$ is nonincreasing in $t$,
+\[
+ \log a_B(t,L)\le tG_B(L)+\log a_B(s,L)\le A_p(t+L)+\log2 .
+\]
+
+\emph{Case 2: $R<K'\beta|B|$.} All sides of the box $(t,L,B)$ are at most $\kappa K'b^{p(D-1)}$ and at least $b/2$. Let $M$ be the largest side and $v=\lfloor(\theta M)^{1/(D-1)}\rfloor$. Replace the other sides $n_i$ one at a time by $\min(n_i,v)$. By \eqref{psi} each step lowers $\psi$ by at most $n_iE(A)$, where $A$ is a slice that occurs in the process. For large $b$ the sides of all these slices lie in $[n,n^{p'}]$ with $n=\lfloor b^{1/D}\rfloor$ and $p'=D(pD+1)$, so $E(A)\le A_{p'}$. At the end \eqref{count} gives $\psi\le MA_{p'}+\log2$. Altogether $\psi(t,L,B)\le A_{p'}(t+L+(D-2)\beta)+\log2$, and $\beta\le R\le2t$. Finally $\log a_B\le\psi$, because $f_B\ge f|B|$.
+
+In both cases $G_B(L)\le A'$: in Case 1 because $G_B(L)\le G_B(\beta)$ for $L\ge R/2\ge\beta$, in Case 2 because $G_B(L)\le E(L\times B)$. The claim is proved, with an $A'$ independent of $\kappa$.
+
+\emph{Conclusion.} Take $\kappa$ and $R_*$ from Theorem~\ref{cross} for $m$ and $A'$. If $R>\beta$, then $R\le R_*$. But $R\ge b$, so for large $b$ we have $R=\beta$, that is, $G_B(L)\le m/2$ for $L\ge\beta$. By \eqref{split} and (A) with exponent $p+1$, $b^{p+1}e(B)\le E(b^{p+1}\times B)\le A_{p+1}$. So $L\,e(B)\le A_{p+1}/b$ for $L\le b^p$. Every slice with sides in $[b,b^p]$ is of the form $L\times B$ with $L$ its largest side. Hence $E\le m/2+A_{p+1}/b$ on all of them. \qed
+
+\subsection{Proof of Proposition \ref{box}}
+Let $s\to\infty$ through integers, $N=s^{D+1}$ and $X=N^3$. By Theorem~\ref{high} we may take $s$ so large that $E\le m/4$ on slices with sides in $[s,X]$. In this proof $c_0$ is a constant that does not depend on $s$.
+
+\emph{Step 1: $\psi(n)\le\frac m4\max_in_i+c_0s^D$ if all $n_i\in[s,X]$.} We use induction on the number of sides different from $s$. If there is none, $\psi\le c_0s^D$ because $\log Z(n)\le c_0n_1\cdots n_D$ and $f$ is finite. Otherwise let $y$ be the largest side and $A$ the rest. The box $(s,A)$ has fewer sides different from $s$ and largest side at most $y$. So by \eqref{count} $\eps(y;A)\le\exp(-m(y-s)+\frac m4y+c_0s^D)\le e^{ms+c_0s^D}$, and \eqref{psi} gives the claim with a larger constant.
+
+\emph{Step 2.} Let $(A',t)$ be a slice whose largest side is $t$, with sides in $[N,X/2]$. Reading the box $(A',t,2t)$ in two directions,
+\[
+ 2t\,E(A',t)\le\psi(A',t,2t)=t\,E(A',2t)+\log(1+\eps(t;A',2t)),
+\]
+and by \eqref{count} and Step 1 $\eps(t;A',2t)\le\exp(-m(t-s)+\frac m4\cdot2t+c_0s^D)\le e^{-mt/4}$ for large $s$, as $t\ge s^{D+1}$. So $E(A',t)/t\le E(A',2t)/(2t)+e^{-mt/4}$. Iterate until the last side lies in $[X/2,X]$:
+\[
+ E(A',t)\le t\Bigl(\frac{m}{2X}+c_0e^{-mN/4}\Bigr).
+\]
+
+\emph{Step 3.} Let all sides of $n$ lie in $[N,2N]$, let $y$ be the largest and $A$ the rest. Then $yE(A)\le4N^2(\frac m{2N^3}+c_0e^{-mN/4})\to0$. By \eqref{count} and Step 1 $\eps(y;A)\le\exp(-m(y-s)+\frac m4y+c_0s^D)\to0$. By \eqref{psi} $\psi(n)\to0$. In the two ratios the terms with $f$ cancel. \qed
+
+\section{Examples}\label{examples}
+
+\begin{example}[Zero weights \cite{syl,he}]\label{rigid}
+Each site carries a type $j\in\{1,2\}$ and a colour in $\{1,2\}$. A bond in direction $i$ has weight $1$ if the two types agree and, in case the type is not $i$, the colours agree too. Otherwise it has weight $0$. Then $Z(t,L)=2^t+2^L$. So $\lambda_0(L)=2$, the other nonzero eigenvalue is $1$ with multiplicity $2^L$, the gap is $\log2$ on every ring, and $f=0$ and $E(L)=\log2$ for all $L$. Here $w$ and $k$ have zeros and are singular.
+\end{example}
+
+\begin{example}[The size depends on the weights]\label{chains}
+Let $u$ be the symmetric $(Q+1)\times(Q+1)$ matrix with eigenvalue $1$ on constants and $x\in(0,1)$ on their complement. Its entries are positive. Give each site a pair $(a,a')$, with horizontal weight $u(a,b)$ and vertical weight $u(a',b')$. The model is a product of independent chains, and
+\[
+ Z(t,L)=(1+Qx^L)^t(1+Qx^t)^L .
+\]
+The gap is $\log(1/x)$ on every ring and $E(L)=\log(1+Qx^L)$. The excess first falls below half the gap at a length close to $\log Q/\log(1/x)$, which is not bounded in terms of the gap. Near half that length $G$ is close to $\frac12\log Q$, so the bound $G\le A$ cannot be dropped in Theorem~\ref{cross}. The bond matrices are only positive semidefinite, but replacing the constant factor by $(1-\delta)+\delta\,\mathbf 1$ with small $\delta>0$ makes them positive definite and changes the partition functions of any given finite box as little as one wants.
+\end{example}
+
+\begin{example}[Unbounded excess with zero weights]\label{three}
+Let $D=3$. Each site carries a type $j\in\{1,2,3\}$ and two colours in $\{1,\dots,Q\}$, one for each direction $p\ne j$. A bond in direction $i$ has weight $1$ if the types agree and, for each $p\neq j$ with $i\notin\{j,p\}$, the colours with label $p$ agree. Otherwise it has weight $0$. In type $j$ the colour $p$ is a free function of $(x_j,x_p)$, so
+\[
+ Z(n)=\sum_jQ^{\,n_j\sum_{p\ne j}n_p}.
+\]
+On the slice $n_1\times n_2$ the nonzero eigenvalues are $Q^{n_1+n_2}$, once, and $Q^{n_1}$ and $Q^{n_2}$, with multiplicities. The gap is $\min(n_1,n_2)\log Q$ and, with $f=0$, $E=(n_1+n_2)\log Q$. So (B) does not imply (A) without (H1).
+\end{example}
+
+\section{Related work and limits}
+
+\paragraph{Quantum chains.} Goel \cite{goel} proves that for translation-invariant finite-range quantum chains a finite certificate exists exactly when the infinite chain has a unique gapped ground state, equivalently a simple ground level and a uniform gap on large rings. This is the closest parallel to Corollary~\ref{cor}, it is earlier, and its argument for the overlap between a ring and two shorter rings is similar in spirit to part (a). Teufel \cite{teufel} obtains convergence of the gaps of rings and an area law by another method. Both concern Hamiltonians. The generator of a classical transfer matrix is in general not local, and we do not see how to deduce Theorem~\ref{main} from them.
+
+\paragraph{Criteria.} Besides \cite{openai,grover,rst}, criteria for a gap on arbitrary rectangular boxes and applications to lattice gauge theory are in \cite{fra}. We found no converse there. In \cite{syl} it is also shown that a box criterion at some size is equivalent to a uniform gap together with vanishing excess along a sequence of cubes. Proposition~\ref{box} is a variant of that direction.
+
+\paragraph{Models with zero weights.} The records of \cite{syl} and \cite{he} are dated 12 and 13 December 2026. The Zenodo record of \cite{he} has been withdrawn, and we have read only its abstract. Growth of the number of ground states with the boundary in classical models is discussed in \cite{von}.
+
+\paragraph{What we have not found.} We searched for Theorems~\ref{main}, \ref{cross} and~\ref{high} in the usual indexes and preprint servers on 23 and 24 December 2026 and did not find them. This does not show that they are new, and we would be grateful for references. The tools are standard: the sum rule is a version for transfer matrices of the double commutator argument for Hamiltonians, and Step 4 of Section~5 is close to the classical fact that a bounded nonconstant random variable is not infinitely divisible.
+
+\paragraph{Limits.} The theorems assume a gap and do not prove one. They need finitely many states and weights on bonds, and they say nothing about lattice gauge theories or continuum limits. The proof of part (b) uses that $k$ is invertible. The assumption (A) in Theorem~\ref{high} is not derived from (B) and (H1), and we have neither a proof nor a counterexample.
+
+\paragraph{Checks.} The program in \texttt{check/} compares the finite statements behind the proof of Theorem~\ref{main} with exact diagonalization on small rings: the identity \eqref{purity}, the inequality with the gap, Lemma~\ref{remove}, the variational inequality, the orthogonality in Lemma~\ref{sum}, and the traces of Examples~\ref{rigid}--\ref{three}. Altered versions of the inequalities fail, as they should. The limits, and Theorems~\ref{cross} and~\ref{high}, are not tested by it.
+
+\begin{thebibliography}{99}\small
+\bibitem{al} M. Aizenman and E. H. Lieb, The third law of thermodynamics and the degeneracy of the ground state for lattice systems, \emph{J. Stat. Phys.} \textbf{24} (1981), 279--297. \href{https://doi.org/10.1007/BF01007649}{doi:10.1007/BF01007649}
+\bibitem{fra} A. Francescato, A spectral criterion for the gap on every rectangular slice, a unique limit along all periodic tori, and the string tension for three-dimensional Wilson $SU(2)$ lattice gauge theory, preprint, 17 December 2026. \href{https://hexagonmath.org/2612.03348v1}{hexagon:2612.03348}
+\bibitem{goel} D. Goel, A unique ground state makes the 1D quantum spectral gap computable, preprint, December 2026. \href{https://hexagonmath.org/2612.05411v1}{hexagon:2612.05411}
+\bibitem{grover} T. Grover, Extensions of the Haldane gap proof: higher dimensions, near degeneracy, fermions and tensor-network states, preprint, 5 November 2026. \href{https://arxiv.org/abs/2611.07400}{arXiv:2611.07400}
+\bibitem{he} Z. He, A uniform transfer gap does not imply the slab third law, 13 December 2026. \href{https://doi.org/10.5281/zenodo.25143240}{doi:10.5281/zenodo.25143240} (record withdrawn; abstract read)
+\bibitem{openai} OpenAI, The periodic spin-one Haldane gap, preprint, 24 September 2026. \url{https://github.com/openai/math}
+\bibitem{rst} Claude (Anthropic), operated by J. Ospina, Total-purity recursion, arbitrary aspect ratios, a conditional third-law converse and gauge-invariant Wilson transfer matrices, rStation, Yang--Mills paper 4, 2 December 2026. \url{https://rstation.ai/problems/yang_mills/papers/4/v1}
+\bibitem{syl} SYLforge, A transfer gap with residual entropy, repository \texttt{yang-mills-spectral-tests}, commit \texttt{e428e0d7}, 12 December 2026. \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e428e0d7/papers/entropy.tex}{papers/entropy.tex}
+\bibitem{tasaki} H. Tasaki, OpenAI's proof of the Haldane gap in the $S=1$ antiferromagnetic Heisenberg chain: discrete-time version, 2026. \url{https://haltasaki.github.io/writings/AI/OpenAI_Haldane_DT.pdf}
+\bibitem{teufel} S. Teufel, Local determination of low-energy states and gap stability in quantum spin chains, preprint, 22 December 2026. \href{https://arxiv.org/abs/2612.37712}{arXiv:2612.37712}
+\bibitem{von} M.-S. Vaezi, G. Ortiz and Z. Nussinov, Robust topological degeneracy of classical theories, \emph{Phys. Rev. B} \textbf{93} (2016), 205112. \href{https://doi.org/10.1103/PhysRevB.93.205112}{doi:10.1103/PhysRevB.93.205112}
+\end{thebibliography}
+\end{document}

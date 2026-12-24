@@ -1,6 +1,6 @@
 # Yang–Mills 4D · Wilson correlations and the mass gap
 
-**Open problem · research notes and reproducible checks · updated 23 December 2026**
+**Open problem · research notes and reproducible checks · updated 24 December 2026**
 
 This repository studies whether the correlations of a renormalized spatial stress tensor in four-dimensional Wilson theory satisfy an infrared overlap estimate. **No proof or disproof of the Yang–Mills mass gap is claimed.** The analytic notes are unrefereed and were developed with AI assistance. The [Clay problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) has broader requirements than a bound on one spectral channel.
 
@@ -12,6 +12,7 @@ This repository studies whether the correlations of a renormalized spatial stres
 | How far must a collective control reach? Can predictor contraction suffice? | [D21 · Boundary and counterexamples](D21/boundary.md) | Shifted bound, adjacent-time test and a reversible-chain counterexample |
 | Which external declarations enter? | [Source revisions and scope](D21/sources.md) | Source-level audit, with external builds excluded |
 | What failed in adversarial testing? | [Review and counterexamples](D21/review.md) | A blind plane combination and a borderline spectral tail |
+| If a lattice gap is uniform, must a finite-box test detect it? | [G24 · Uniform gap and finite-size excess](G24/README.md) ([PDF](G24/paper/uniform-gap-excess.pdf)) | Preprint on lattice models with positive weights, not on Yang–Mills. Proposed proof that the answer is yes in two dimensions; in higher dimension yes if the excess stays bounded, otherwise open. Not formalized, no human review |
 | What does inequality (15) say, and is there a simpler target? | [Q15 · Meaning, scale barrier and a replacement](Q15/README.md) | Complete Lean proofs of the abstract statements: (14) and (15) together are equivalent to a gap plus a regular threshold; no uniform constant can work across scales (conditional for Yang–Mills); a simpler criterion that compares the mean energy with a bound on its variance. **(15) stays open** |
 | Can a gap of fixed ratio survive in a box of fixed side? | [Y22 · Fixed boxes](Y22/README.md) | No. Complete Lean proof that 1 − r ≤ 4n/β for SU(2), every side n and every β; says nothing about the continuum |
 | Can a lattice gap be certified at one size, uniformly in the volume? | [F21 · Strong coupling, 0 < β ≤ 0.64](F21/strong_coupling_gap.md) | Complete Lean proof for 0 < β ≤ 0.20; proposed computer-assisted proof up to 0.64, with a conditional Lean theorem; says nothing about the continuum |
