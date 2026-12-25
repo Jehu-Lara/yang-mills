@@ -10,5 +10,4 @@
 [ok] sum rule: final inequality: violations 0 of 24
 [ok] example with zero weights: Z = 2^t + 2^L: violations 0 of 9
 [ok] example with product chains: violations 0 of 8
-[ok] example in dimension 3: violations 0 of 8
 ALL CHECKS PASSED

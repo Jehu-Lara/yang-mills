@@ -1,0 +1,7 @@
+symmetry of Z, violations 0 of 324
+log Z / x_i nonincreasing, violations 0 of 324
+psi - x_i E nonincreasing, violations 0 of 324
+altered version (half slope) fails in 245 of 324
+array of the last example: positivity, gap and traces, violations 0 of 128
+lattice model of the last example, counted configurations, violations 0 of 9
+ALL CHECKS PASSED

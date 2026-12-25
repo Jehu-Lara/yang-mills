@@ -206,34 +206,6 @@ def examples():
                 f = (1 + Q * x**b) ** a * (1 + Q * x**a) ** b
                 bad += abs(z / f - 1) > 1e-9
     report("example with product chains", bad, n)
-    # Example 3: D = 3, Q = 2. For fixed types the count is Q^(number of
-    # classes of sites joined by equal-colour bonds), one factor per colour.
-    bad = n = 0
-    for box in itertools.product((2, 3), repeat=3):
-        sites = list(itertools.product(*map(range, box)))
-        z = 0
-        for j in range(3):
-            tot = 1
-            for p in range(3):
-                if p == j:
-                    continue
-                par = {s: s for s in sites}
-
-                def root(s):
-                    while par[s] != s:
-                        s = par[s]
-                    return s
-                for s in sites:
-                    for i in range(3):
-                        if i in (j, p):
-                            continue
-                        r = tuple((c + (d == i)) % box[d] for d, c in enumerate(s))
-                        par[root(s)] = root(r)
-                tot *= 2 ** len({root(s) for s in sites})
-            z += tot
-        n += 1
-        bad += z != sum(2 ** (box[j] * (sum(box) - box[j])) for j in range(3))
-    report("example in dimension 3", bad, n)
 
 
 if __name__ == "__main__":
