@@ -12,7 +12,9 @@ Wilson weight w(U) = exp(β · ½ Re tr U), G = SU(2), 0 < β ≤ 1/5. T is the 
 
 **Proof in brief.** Cauchy–Schwarz and Cauchy–Binet give two inequalities between traces of powers of a symmetric kernel. Slicing gives Z = Tr Tⁿ. For β ≤ 1/5 a path count and positive type give Z(2·4³)² ≤ 1.01945·Z(4⁴). A recursion in the size, whose idea is not ours (see the [main note](../strong_coupling_gap.md)), carries that to every cube. The dominant eigenvector comes from compactness and positivity, and the gap from a Bessel inequality.
 
-**Range.** Not a record outside proof assistants: see the main note. Among complete formal proofs for the four-dimensional lattice that we found, the largest range for SU(2) was 1/12 on periodic boxes and about 0.108 on open boxes (zxpeng2007/yang-mills-lean4-phase1, which covers every SU(N)). Not finding a larger one is not evidence that none exists.
+**Range.** Not a record, inside or outside proof assistants; for the latter see the main note. In Lean, adambetka2 states a volume-uniform transfer gap for 4D SU(2) with the same normalisation of β for all β ≤ 0.34, on every spatial torus of side n ≥ n₀ ([solved-conjectures, cube-gap](https://github.com/adambetka2/solved-conjectures/tree/main/yang-mills/proofs/cube-gap)), committed on 21 December 2026, before this Lean proof was posted on 23 December. We read its statement and explanation but have not compiled it. There n₀ and the size of the gap depend on β; we did not find in it an explicit constant such as the 0.885 above, valid on every cube of side 4·2^k. Before finding it we had listed 1/12 on periodic boxes and about 0.108 on open boxes (zxpeng2007/yang-mills-lean4-phase1, which covers every SU(N)). There may be others we have not found.
+
+**Earlier work.** That lattice gauge theories have a mass gap at strong coupling is classical: K. Osterwalder and E. Seiler, Ann. Phys. 110 (1978) 440–471. H. Shen, R. Zhu and X. Zhu, Comm. Math. Phys. 400 (2023) 805–851, prove it by stochastic analysis in an explicit range. Deducing a gap in every size from a finite-size check goes back to S. Knabe, J. Stat. Phys. 52 (1988) 627–638.
 
 **Check it.** Lean 4.27.0, Mathlib v4.27.0:
 
